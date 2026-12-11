@@ -5,6 +5,7 @@
 // concrete feedback (critic-scheduler loop).
 import { COURSE_MAP, extractCodes } from "../kb/courses";
 import { addEvidence, sendAgentMessage, trace } from "../state";
+import { getChunk, tokenize } from "../rag";
 import { callTool, eligibility, earnedCredits } from "../tools";
 import { overlaps } from "../tools/solver";
 import type { Issue, ScheduleOption, SessionState } from "../types";
@@ -18,12 +19,12 @@ export function validateOption(state: SessionState, o: ScheduleOption, taskId?: 
   const cr = callTool(state, "Critic", "calculator", { expression: `sum(${o.items.map((i) => i.credits).join(",")})` }, taskId);
   const credits = cr.ok ? cr.output.result : o.credits;
 
-  if (lim.onProbation && credits > 13) issues.push({ severity: "error", message: `On academic probation (GPA ${p.gpa}) the limit is 13 credits; plan has ${credits}.`, citation: "POL-3" });
+  if (lim.onProbation && credits > 13) issues.push({ severity: "error", message: `On academic probation (GPA ${p.gpa?.toFixed(2)}) the limit is 13 credits; plan has ${credits}.`, citation: "POL-3" });
   if (credits > 21) issues.push({ severity: "error", message: `${credits} credits exceeds the absolute maximum of 21.`, citation: "POL-2" });
   else if (credits > 18 && !lim.onProbation) {
     if (p.gpa === undefined) issues.push({ severity: "error", message: "Overload requested but GPA is unknown.", citation: "POL-2" });
-    else if (!lim.overloadEligible) issues.push({ severity: "error", message: `${credits} credits is an overload; requires GPA ≥ 3.30 (yours: ${p.gpa}).`, citation: "POL-2" });
-    else if (!state.blackboard.overloadApproved) issues.push({ severity: "warning", message: `${credits} credits is an overload: allowed with your GPA (${p.gpa}) but needs written advisor approval before registration.`, citation: "POL-2" });
+    else if (!lim.overloadEligible) issues.push({ severity: "error", message: `${credits} credits is an overload; requires GPA ≥ 3.30 (yours: ${p.gpa.toFixed(2)}).`, citation: "POL-2" });
+    else if (!state.blackboard.overloadApproved) issues.push({ severity: "warning", message: `${credits} credits is an overload: allowed with your GPA (${p.gpa.toFixed(2)}) but needs written advisor approval before registration.`, citation: "POL-2" });
   }
   if (credits < 12) issues.push({ severity: "warning", message: `${credits} credits is below full-time status (12).`, citation: "POL-1" });
   if (lim.scholarshipMin && credits < lim.scholarshipMin) issues.push({ severity: "error", message: `Merit scholarship requires at least ${lim.scholarshipMin} credits; plan has ${credits}.`, citation: "POL-4" });
@@ -83,7 +84,17 @@ export function checkGrounding(state: SessionState, text: string, taskId?: strin
   const known = new Set(state.evidence.map((e) => e.id));
   const unknownCites = cites.filter((c) => !known.has(c));
   const badCodes = extractCodes(text).filter((c) => !COURSE_MAP[c]);
-  const unsupported = [...unknownCites.map((c) => `[${c}]`), ...badCodes];
+  // lexical support: each cited sentence must share content words with the passage it cites
+  const weak: string[] = [];
+  for (const sentence of text.split(/(?<=[.!?])\s+|\n+/)) {
+    const ids = (sentence.match(/\[([A-Z]+-[A-Z0-9]+)\]/g) ?? []).map((c) => c.slice(1, -1)).filter((c) => known.has(c));
+    if (!ids.length) continue;
+    const st = new Set(tokenize(sentence.replace(/\[[^\]]+\]/g, "")));
+    if (st.size < 3) continue;
+    const best = Math.max(...ids.map((id) => { const ch = getChunk(id); return ch ? tokenize(`${ch.section} ${ch.text}`).filter((t) => st.has(t)).length : 0; }));
+    if (best < 2) weak.push(`${ids.map((i) => `[${i}]`).join("")} (weak support)`);
+  }
+  const unsupported = [...unknownCites.map((c) => `[${c}]`), ...badCodes, ...weak];
   const ok = unsupported.length === 0 && (cites.length > 0 || /couldn'?t find|does not cover|not covered|won'?t guess/i.test(text));
   trace(state, { agent: "Critic", type: "decision", title: `Grounding check: ${ok ? "passed" : "issues found"}`, detail: `${cites.length} citation(s); unsupported: ${unsupported.join(", ") || "none"}`, taskId });
   return { ok, citations: cites, unsupported };

@@ -1,6 +1,6 @@
 {
   "mode": "offline",
-  "at": "2026-12-11T11:06:45.394Z",
+  "at": "2026-12-11T11:14:09.618Z",
   "results": [
     {
       "id": "S1",
@@ -48,7 +48,7 @@
         "conflicts": 2,
         "evidence": 20,
         "llmCalls": 0,
-        "ms": 23
+        "ms": 18
       },
       "finalStatus": "done"
     },
@@ -86,7 +86,7 @@
         "conflicts": 3,
         "evidence": 12,
         "llmCalls": 0,
-        "ms": 43
+        "ms": 49
       },
       "finalStatus": "done"
     },
@@ -128,7 +128,7 @@
         "conflicts": 3,
         "evidence": 19,
         "llmCalls": 0,
-        "ms": 134
+        "ms": 177
       },
       "finalStatus": "done"
     },
@@ -162,7 +162,7 @@
         "conflicts": 3,
         "evidence": 13,
         "llmCalls": 0,
-        "ms": 103
+        "ms": 133
       },
       "finalStatus": "done"
     },
@@ -204,7 +204,7 @@
         "conflicts": 2,
         "evidence": 13,
         "llmCalls": 0,
-        "ms": 119
+        "ms": 144
       },
       "finalStatus": "done"
     },
@@ -280,7 +280,7 @@
         "conflicts": 3,
         "evidence": 14,
         "llmCalls": 0,
-        "ms": 132
+        "ms": 175
       },
       "finalStatus": "done"
     },
@@ -318,7 +318,7 @@
         "conflicts": 2,
         "evidence": 22,
         "llmCalls": 0,
-        "ms": 17
+        "ms": 22
       },
       "finalStatus": "done"
     },
@@ -352,7 +352,7 @@
         "conflicts": 3,
         "evidence": 12,
         "llmCalls": 0,
-        "ms": 3
+        "ms": 4
       },
       "finalStatus": "done"
     },
@@ -386,7 +386,7 @@
         "conflicts": 3,
         "evidence": 21,
         "llmCalls": 0,
-        "ms": 102
+        "ms": 130
       },
       "finalStatus": "done"
     },
@@ -420,7 +420,7 @@
         "conflicts": 3,
         "evidence": 13,
         "llmCalls": 0,
-        "ms": 93
+        "ms": 102
       },
       "finalStatus": "done"
     },

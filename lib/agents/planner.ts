@@ -66,8 +66,9 @@ function wire(types: TaskType[], intent: Intent, params: Record<string, unknown>
 
 export async function createPlan(state: SessionState, intent: Intent, params: Record<string, unknown> = {}) {
   let types = templateFor(intent);
-  let rationale = "Template plan for this intent (offline planner).";
-  if (llmEnabled(state)) {
+  let rationale = intent === "plan_semester" ? "Template plan for this intent (offline planner)." : "Short fixed plan for a question/eligibility check.";
+  // Only open-ended semester planning is decomposed by the LLM; questions use short fixed plans.
+  if (llmEnabled(state) && intent === "plan_semester") {
     try {
       const lib = ORDER.filter((t) => t !== "repair_registration" && t !== "request_overload_approval").map((t) => `- ${t}: ${TASK_LIBRARY[t].describe} (agent: ${TASK_LIBRARY[t].agent})`).join("\n");
       const out = await llmJSON<{ tasks: TaskType[]; rationale: string }>(state, "Planner", {
@@ -75,8 +76,11 @@ export async function createPlan(state: SessionState, intent: Intent, params: Re
         prompt: `Goal intent: ${intent}\nStudent goal: ${state.goal}\nKnown profile: ${JSON.stringify(state.profile)}\n\nTask library:\n${lib}`,
         schema: { type: "object", additionalProperties: false, properties: { tasks: { type: "array", items: { type: "string", enum: ORDER } }, rationale: { type: "string" } }, required: ["tasks", "rationale"] },
       });
-      const valid = out.tasks.filter((t) => ORDER.includes(t));
-      if (valid.length) { types = valid; rationale = out.rationale; }
+      const valid = out.tasks.filter((t) => ORDER.includes(t) && t !== "repair_registration" && t !== "answer_question");
+      // Guardrails: verification, human review, calendar export and summary are never optional
+      const mandatory: TaskType[] = ["validate_plan", "review_plan", "export_calendar", "compose_summary"];
+      const added = mandatory.filter((m) => !valid.includes(m));
+      if (valid.length) { types = [...valid, ...added]; rationale = out.rationale + (added.length ? ` (guardrails added: ${added.join(", ")})` : ""); }
     } catch (e: any) {
       trace(state, { agent: "Planner", type: "error", title: "LLM planning failed - using template plan", detail: String(e?.message ?? e) });
     }

@@ -38,7 +38,7 @@ const checkSeats: Handler = async (state, task) => {
       }
       return { status: "done", note: `Live seats for ${sections.length} sections${attempt > 1 ? ` (succeeded on attempt ${attempt})` : ""}${diffs.length ? `; ${diffs.length} section(s) now full` : ""}` };
     }
-    if (!r.retryable) break;
+    if (!r.retryable || attempt === MAX_ATTEMPTS) break;
     trace(state, { agent: "Scheduler", type: "decision", title: `Registrar API unavailable - retry ${attempt}/${MAX_ATTEMPTS - 1}`, detail: `Backing off ${attempt * 2}s before retrying (simulated).`, taskId: task.id });
   }
   // graceful degradation: fall back to the catalog snapshot but flag it

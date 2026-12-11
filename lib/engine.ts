@@ -145,7 +145,7 @@ function react(state: SessionState, task: Task, out: TaskOutcome) {
     if (issues.some((i) => i.citation === "POL-2" && i.severity === "error") || issues.some((i) => i.citation === "POL-3" && i.severity === "error")) {
       bb.maxCreditsOverride = lim.standardMax;
       fixes.push(`cap credits at ${lim.standardMax}`);
-      say(state, `⚠️ You asked for ${state.profile.targetCredits} credits, but ${lim.onProbation ? "students on academic probation are limited to 13 credits [POL-3]" : `a credit overload requires a cumulative GPA of at least 3.30 [POL-2] (yours is ${state.profile.gpa})`}. I'm re-planning with a maximum of **${lim.standardMax} credits**.`, { citations: ["POL-2"] });
+      say(state, `⚠️ You asked for ${state.profile.targetCredits} credits, but ${lim.onProbation ? "students on academic probation are limited to 13 credits [POL-3]" : `a credit overload requires a cumulative GPA of at least 3.30 [POL-2] (yours is ${state.profile.gpa?.toFixed(2)})`}. I'm re-planning with a maximum of **${lim.standardMax} credits**.`, { citations: ["POL-2"] });
     }
     if (issues.some((i) => i.citation === "POL-4" && i.severity === "error")) { bb.minCreditsOverride = 15; fixes.push("keep ≥ 15 credits for scholarship"); }
     if (issues.some((i) => i.citation === "ADV-2" && i.message.includes("CS 310"))) { bb.avoidPairs = [...bb.avoidPairs, ["CS 310", "CS 220"]]; fixes.push("avoid CS 310 + CS 220 together"); }

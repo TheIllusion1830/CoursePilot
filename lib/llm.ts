@@ -10,8 +10,8 @@ type BetaMessageParam = Anthropic.Beta.Messages.BetaMessageParam;
 type BetaToolResultBlockParam = Anthropic.Beta.Messages.BetaToolResultBlockParam;
 type BetaTool = Anthropic.Beta.Messages.BetaTool;
 
-export const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
-const EFFORT = (process.env.CLAUDE_EFFORT as "low" | "medium" | "high" | undefined) || "low";
+export const MODEL = process.env.COURSEPILOT_MODEL || "claude-opus-5-5";
+const EFFORT = (process.env.COURSEPILOT_EFFORT as "low" | "medium" | "high" | undefined) || "low";
 
 let client: Anthropic | null = null;
 function getClient() {
