@@ -64,9 +64,9 @@ async function main() {
   const sum = (k: string) => R.reduce((a, r) => a + r.metrics[k], 0);
 
   const tpl = readFileSync(path.join(ROOT, "docs/report/report.template.html"), "utf8");
-  const evalRows = R.map((r) => `<tr><td>${r.id}</td><td>${esc(r.title)}</td><td>${esc(r.category)}</td><td class="${r.passed ? "ok" : "bad"}">${r.passed ? "PASS" : "FAIL"} (${r.checks.filter((c: any) => c.ok).length}/${r.checks.length})</td><td>${r.metrics.steps}</td><td>${r.metrics.toolCalls}</td><td>${r.metrics.distinctTools}</td><td>${r.metrics.planVersions}</td><td>${r.metrics.agentHandoffs}</td><td>${r.metrics.approvals}</td><td>${r.metrics.conflicts}</td></tr>`).join("\n");
-  const evalChecks = R.map((r) => `<div class="chk"><b>${r.id}</b> ${r.checks.map((c: any) => `<span class="${c.ok ? "ok" : "bad"}">${c.ok ? "✓" : "✗"} ${esc(c.name)}</span>`).join(" · ")}</div>`).join("\n");
-  const toolRows = TOOLS.map((t) => `<tr><td><code>${t.name}</code>${t.requiresApproval ? " 🔒" : ""}</td><td>${esc(t.description)}</td><td>${t.agents.join(", ")}</td></tr>`).join("\n");
+  const evalRows = R.map((r) => `<tr><td>${r.id}</td><td>${esc(r.title)}</td><td>${esc(r.category)}</td><td>${r.passed ? "Pass" : "Fail"} (${r.checks.filter((c: any) => c.ok).length}/${r.checks.length})</td><td>${r.metrics.steps}</td><td>${r.metrics.toolCalls}</td><td>${r.metrics.distinctTools}</td><td>${r.metrics.planVersions}</td><td>${r.metrics.agentHandoffs}</td><td>${r.metrics.approvals}</td><td>${r.metrics.conflicts}</td></tr>`).join("\n");
+  const evalChecks = R.map((r) => `<tr><td>${r.id}</td><td class="chk">${r.checks.map((c: any) => esc(c.name) + (c.ok ? "" : " (failed)")).join("; ")}.</td></tr>`).join("\n");
+  const toolRows = TOOLS.map((t) => `<tr><td><code>${t.name}</code>${t.requiresApproval ? "*" : ""}</td><td>${esc(t.description)}</td><td>${t.agents.join(", ")}</td></tr>`).join("\n");
 
   const html = tpl
     .replaceAll("{{DATE}}", new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))
@@ -98,10 +98,10 @@ async function main() {
     path: path.join(ROOT, "docs/CoursePilot_Technical_Report.pdf"),
     format: "A4",
     printBackground: true,
-    margin: { top: "16mm", bottom: "18mm", left: "15mm", right: "15mm" },
+    margin: { top: "25mm", bottom: "25mm", left: "25mm", right: "25mm" },
     displayHeaderFooter: true,
     headerTemplate: "<div></div>",
-    footerTemplate: '<div style="font-size:8px;width:100%;text-align:center;color:#64748b;font-family:Helvetica">CoursePilot — Technical Report · page <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+    footerTemplate: '<div style="font-size:10px;width:100%;text-align:center;color:#000;font-family:\'Times New Roman\',Times,serif"><span class="pageNumber"></span></div>',
   });
   await browser.close();
   console.log("Wrote docs/report/report.html and docs/CoursePilot_Technical_Report.pdf");

@@ -9,6 +9,7 @@ consequences** (registering for classes, e-mailing an advisor). It re-plans when
 fail, or when sources disagree.
 
 > Built for *THA 3 – Design and Development of an Agentic AI Application*.
+> 🌐 Live deployment: **https://coursenav-six.vercel.app**
 > 📄 Full technical report: [`docs/CoursePilot_Technical_Report.pdf`](docs/CoursePilot_Technical_Report.pdf)
 > All university data (Northbridge Institute of Technology) is **synthetic**. No real registration happens.
 

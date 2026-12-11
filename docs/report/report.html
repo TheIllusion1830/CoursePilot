@@ -2,125 +2,125 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>CoursePilot — Technical Report</title>
+<title>CoursePilot: Technical Report</title>
 <style>
   @page { size: A4; }
-  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.4pt; line-height: 1.5; color: #0f172a; margin: 0; }
-  h1 { font-size: 21pt; margin: 0 0 6px; }
-  h2 { font-size: 14.5pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #6366f1; color: #1e1b4b; page-break-after: avoid; }
-  h3 { font-size: 11.5pt; margin: 14px 0 5px; color: #312e81; page-break-after: avoid; }
-  p { margin: 5px 0 8px; text-align: justify; }
-  ul, ol { margin: 4px 0 8px 18px; padding: 0; }
-  li { margin: 2px 0; }
-  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 8.9pt; page-break-inside: auto; }
-  th, td { border: 1px solid #cbd5e1; padding: 4px 6px; vertical-align: top; text-align: left; }
-  th { background: #eef2ff; }
+  body { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 12pt; line-height: 1.45; color: #000; margin: 0; }
+  h1 { font-size: 20pt; font-weight: bold; margin: 0; }
+  h2 { font-size: 14pt; font-weight: bold; margin: 22px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 12pt; font-weight: bold; font-style: italic; margin: 14px 0 5px; page-break-after: avoid; }
+  p { margin: 0 0 9px; text-align: justify; }
+  ul, ol { margin: 4px 0 10px 24px; padding: 0; }
+  li { margin: 3px 0; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 6px; font-size: 10pt; line-height: 1.3; page-break-inside: auto; }
+  th, td { border: 0.6pt solid #000; padding: 3px 5px; vertical-align: top; text-align: left; }
+  th { font-weight: bold; }
   tr { page-break-inside: avoid; }
-  code { font-family: Menlo, Consolas, monospace; font-size: 8.6pt; background: #f1f5f9; padding: 0 3px; border-radius: 3px; }
-  pre { font-family: Menlo, Consolas, monospace; font-size: 7.1pt; line-height: 1.38; background: #0f172a; color: #e2e8f0; padding: 9px 10px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
-  figure { margin: 10px 0 14px; text-align: center; page-break-inside: avoid; }
-  figure img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px; }
-  figcaption { font-size: 8.8pt; color: #475569; margin-top: 4px; }
-  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
-  .cover .tag { color: #4f46e5; font-weight: 700; letter-spacing: .08em; font-size: 10pt; text-transform: uppercase; }
-  .cover h1 { font-size: 34pt; margin: 8px 0 4px; }
-  .cover .sub { font-size: 14pt; color: #334155; margin-bottom: 26px; }
-  .box { border: 1px solid #c7d2fe; background: #f5f7ff; border-radius: 8px; padding: 8px 12px; margin: 8px 0 12px; page-break-inside: avoid; }
-  .warn { border-color: #fcd34d; background: #fffbeb; }
-  .ok { color: #047857; font-weight: 600; }
-  .bad { color: #be123c; font-weight: 600; }
-  .chk { font-size: 8.3pt; margin: 3px 0; }
-  .toc li { margin: 1px 0; }
+  .tcap { font-size: 10.5pt; text-align: center; margin: 4px 0 14px; }
+  code { font-family: "Courier New", Courier, "Liberation Mono", monospace; font-size: 10pt; }
+  pre { font-family: "Courier New", Courier, "Liberation Mono", monospace; font-size: 7.6pt; line-height: 1.3; border: 0.6pt solid #000; padding: 7px 8px; white-space: pre-wrap; word-break: break-word; margin: 6px 0 12px; }
+  figure { margin: 12px 0 16px; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; border: 0.6pt solid #000; filter: grayscale(100%); }
+  figcaption { font-size: 10.5pt; margin-top: 5px; text-align: center; }
+  .title-page { height: 245mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; }
+  .title-page .course { font-size: 13pt; margin-bottom: 40px; }
+  .title-page h1 { font-size: 26pt; margin-bottom: 10px; }
+  .title-page .subtitle { font-size: 15pt; font-style: italic; margin-bottom: 50px; max-width: 150mm; }
+  .title-page .meta { font-size: 12pt; line-height: 1.8; }
+  .abstract { margin: 0 12mm 12px; }
+  .abstract p { font-size: 11.5pt; }
+  .toc { list-style: none; margin-left: 0; }
+  .toc li { margin: 2px 0; }
   .pb { page-break-before: always; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .kpi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; }
-  .kpi div { border: 1px solid #c7d2fe; border-radius: 8px; padding: 6px; text-align: center; background: #f8fafc; }
-  .kpi b { display: block; font-size: 15pt; color: #3730a3; }
-  .small { font-size: 8.8pt; color: #475569; }
+  table.results { font-size: 9pt; }
+  table.results td, table.results th { padding: 2px 3px; }
+  .chk { font-size: 10pt; text-align: left; }
 </style>
 </head>
 <body>
 
-<section class="cover">
-  <div class="tag">THA 3 — LLM · Design and Development of an Agentic AI Application</div>
+<section class="title-page">
+  <div class="course">THA 3: LLM<br/>Design and Development of an Agentic AI Application</div>
   <h1>CoursePilot</h1>
-  <div class="sub">A multi-agent, retrieval-augmented course-planning assistant with tool use,<br/>adaptive planning and human-in-the-loop approvals</div>
-  <div class="box">
-    <b>Deliverables</b><br/>
-    Source code: <code>https://github.com/TheIllusion1830/CoursePilot</code><br/>
-    Deployment: Vercel (Next.js, serverless) — see §14 for the deployment procedure and link<br/>
-    Evaluation: 13 scripted scenarios, 13/13 passed (50/50 individual checks) — <code>npm run eval</code><br/>
-    Report generated: 11 December 2026
+  <div class="subtitle">A Multi-Agent, Retrieval-Augmented Assistant for Semester Course Planning</div>
+  <div class="meta">
+    Technical Report<br/>
+    11 December 2026<br/><br/>
+    Deployed application: https://coursenav-six.vercel.app<br/>
+    Source code: https://github.com/TheIllusion1830/CoursePilot
   </div>
-  <p class="small">All university data used in this project (the “Northbridge Institute of Technology”, its courses, policies and systems) is synthetic and was written for this project. No real student records or institutions are involved.</p>
 </section>
+
+<h2>Abstract</h2>
+<div class="abstract">
+<p>Planning a semester timetable is a deceptively difficult task for university students. Degree requirements, prerequisite chains, credit-load policies, catalogue amendments, seat availability and personal time constraints must all be satisfied at once, and the information needed to do so is spread across several documents that do not always agree. This report describes CoursePilot, an agentic application that accepts a student's goal in plain language, asks for any missing details, retrieves and cites the relevant academic rules, constructs and verifies a conflict-free schedule, and carries out registration only after the student has approved it. The system is built from seven cooperating agents that share a common working memory, ten functional tools, a BM25 retrieval pipeline over a synthetic institutional knowledge base, and a planner that maintains a dependency graph of tasks and revises it when requirements change or tools fail. The application was evaluated on thirteen scripted scenarios covering incomplete input, changing requirements, tool outages, conflicting sources and policy violations; all 13/13 scenarios passed (50/50 individual checks). The report closes with a discussion of the limitations of the approach and directions for further work.</p>
+</div>
 
 <h2>Contents</h2>
 <ol class="toc">
-  <li>Problem, motivation and intended users</li>
-  <li>Proposed solution and why an agentic approach</li>
-  <li>System architecture</li>
-  <li>Agents and their responsibilities</li>
-  <li>Retrieval-Augmented Generation pipeline</li>
-  <li>Tools</li>
-  <li>Planning and execution</li>
-  <li>Human-in-the-loop design</li>
-  <li>Technologies and implementation details</li>
-  <li>User interface and screenshots</li>
-  <li>Execution traces</li>
-  <li>Evaluation</li>
-  <li>Comparison with a chatbot / fixed LLM workflow, limitations and future work</li>
-  <li>Deployment, reproducibility and acknowledgements</li>
+  <li>1. Problem, Motivation and Intended Users</li>
+  <li>2. Proposed Solution and Rationale for an Agentic Approach</li>
+  <li>3. System Architecture</li>
+  <li>4. Agents and Their Responsibilities</li>
+  <li>5. Retrieval-Augmented Generation Pipeline</li>
+  <li>6. Tools</li>
+  <li>7. Planning and Execution</li>
+  <li>8. Human-in-the-Loop Design</li>
+  <li>9. Technologies and Implementation</li>
+  <li>10. User Interface</li>
+  <li>11. Execution Traces</li>
+  <li>12. Evaluation</li>
+  <li>13. Discussion, Limitations and Future Work</li>
+  <li>14. Deployment and Reproducibility</li>
+  <li>15. Acknowledgements and References</li>
 </ol>
 
-<h2>1. Problem, motivation and intended users</h2>
-<p>Every semester, university students must assemble a course schedule that simultaneously satisfies degree requirements, prerequisite chains, academic policies (credit limits, overload rules, probation and scholarship conditions), changing catalog information, real-time seat availability, time conflicts and personal constraints (work hours, commuting days, preferred times). The information is scattered across a catalog, a policy handbook, program requirement sheets, catalog addenda and the live registration system, and it is frequently inconsistent — e.g. an addendum changes a prerequisite after the catalog was printed. Mistakes are costly: a student may be administratively dropped from a course, lose a scholarship by falling below a credit threshold, or miss deadlines. Academic advisors are overloaded during registration periods, and generic chatbots cannot be trusted because they hallucinate policies and cannot act.</p>
-<p><b>Intended users.</b> (1) Undergraduate students planning a semester; (2) academic advisors who want a pre-validated draft plan with cited policy evidence; (3) registrar offices that want to reduce invalid registration attempts.</p>
-<p><b>Goal.</b> Given a goal stated in natural language (“I'm a junior CS major…, plan 15 credits, no Friday classes”), the system should understand the objective, ask for whatever is missing, gather and cite the relevant rules, construct a valid and personalised schedule, verify it, and — only with the student's explicit consent — perform the external actions (registration, advisor e-mail), adapting whenever information changes or something goes wrong.</p>
+<h2 class="pb">1. Problem, Motivation and Intended Users</h2>
+<p>At the start of every registration period, each student has to put together a timetable that meets the requirements of their degree programme, respects prerequisite chains, stays within the institution's credit-load rules, avoids clashes between sections, and fits around their own commitments such as part-time work or commuting. The rules that govern these decisions are published in different places: the course catalogue, the academic policies handbook, programme requirement sheets, late catalogue addenda and the live registration system. These sources are not always consistent. A typical example is an addendum issued after the catalogue was printed that adds a new prerequisite to a course, so a student who relies on the catalogue alone may register for a course from which they will later be dropped.</p>
+<p>The consequences of getting this wrong are real. A student may lose a scholarship by dropping below a minimum credit load, exceed an overload limit without the required approval, or discover a timetable clash only after registration has closed. Academic advisors can help, but they are in high demand during registration weeks. General-purpose chatbots are not a satisfactory substitute, since they tend to state plausible but invented policies and they cannot check a schedule or act on the student's behalf.</p>
+<p>The intended users of the system are, first, undergraduate students planning their next semester; second, academic advisors who would benefit from receiving a draft plan that has already been checked against policy and supported with citations; and third, registrar offices that wish to reduce the number of invalid registration attempts.</p>
+<p>The objective was therefore defined as follows. Given a goal expressed in natural language (for example, <i>"I am a junior in Computer Science, please plan 15 credits and keep Fridays free"</i>), the system should understand the request, ask for whatever information is missing, gather and cite the relevant rules, produce a valid and personalised schedule, verify that schedule independently, and perform external actions such as registration or contacting an advisor only with the student's explicit consent. Throughout, it should adapt when the information or the student's requirements change.</p>
 
-<h2>2. Proposed solution and why an agentic approach</h2>
-<p>CoursePilot is a team of seven specialised agents coordinated by a Planner over a shared blackboard. Instead of answering in a single LLM call, it decomposes the goal into a dependency graph of tasks (degree audit → candidate research → prerequisite verification → live seat check → constraint solving → policy validation → human review → registration → calendar export → summary), executes one task at a time, observes each result, and re-plans when needed. Exact decisions (prerequisites, credit arithmetic, time conflicts, schedule feasibility) are delegated to deterministic tools, while language understanding, research and explanation are handled by Claude when an API key is configured.</p>
-<p>The problem is a good fit for agentic AI because it (a) requires several distinct information sources and actions, (b) involves hard constraints where a hallucinated answer is unacceptable, (c) has intermediate results that change what should happen next (an infeasible schedule, a policy violation, an API outage, a section filling up), and (d) contains actions with real consequences that must be approved by a human.</p>
-<div class="kpi">
-  <div><b>7</b>specialised agents</div>
-  <div><b>10</b>functional tools</div>
-  <div><b>70</b>indexed KB chunks</div>
-  <div><b>5</b>human approval points</div>
-  <div><b>13/13</b>scenarios passed</div>
-</div>
+<h2>2. Proposed Solution and Rationale for an Agentic Approach</h2>
+<p>CoursePilot is organised as a team of seven specialised agents coordinated by a Planner through a shared working memory, often called a blackboard. Rather than producing an answer in a single model call, the system decomposes the goal into a graph of dependent tasks: degree audit, candidate research, prerequisite verification, live seat checks, schedule construction, policy validation, human review, registration, calendar export and a final summary. It executes one task at a time, inspects the result, and decides what to do next. Decisions that must be exact, such as prerequisite checks, credit arithmetic, time-clash detection and schedule feasibility, are delegated to deterministic tools. Language understanding, research and explanation are handled by Claude when an API key is configured.</p>
+<p>The problem is well suited to an agentic design for four reasons. It requires several distinct sources of information and several kinds of action. It contains hard constraints, so a fluent but unverified answer is not acceptable. Its intermediate results genuinely change what should happen next: a schedule may turn out to be infeasible, a plan may violate policy, an external service may be unavailable, or a section may fill while the student is deciding. Finally, some of its actions have consequences outside the system and must be approved by a person.</p>
+<p>In summary, the implemented system comprises seven agents, ten tools, a knowledge base of 70 indexed passages and five distinct points at which a human decision is requested.</p>
 
-<h2 class="pb">3. System architecture</h2>
-<figure><img src="../architecture.png" style="width:100%"/><figcaption>Figure 1 — CoursePilot architecture. The browser holds the session state; every request carries the state and one event to a stateless serverless engine that executes exactly one Planner-selected task.</figcaption></figure>
-<p><b>Request lifecycle.</b> The browser sends <code>POST /api/agent {state, event}</code> where <code>event</code> is a <i>user_message</i>, an <i>approval</i> decision, or <i>continue</i>. For a user message the Intake agent updates the profile and reports which fields changed; the Planner then creates a plan, inserts a side task, or invalidates the affected parts of the existing plan. For <i>continue</i> the Planner selects the next ready task (all dependencies satisfied), dispatches it to the owning agent, records the outcome, and applies its re-planning rules. The client repeats <i>continue</i> while the status is <code>running</code>, so the user watches the plan execute step by step; execution pauses automatically on <code>needs_input</code> or <code>awaiting_approval</code>.</p>
-<p><b>Why stateless?</b> Serverless functions on Vercel are short-lived and have no shared memory. Serialising the entire session (profile, tasks, blackboard, evidence, trace) as JSON makes every step idempotent and resumable (a page reload resumes a running plan), avoids a database, and keeps each invocation far below time limits even with LLM calls.</p>
+<h2 class="pb">3. System Architecture</h2>
+<figure><img src="../architecture.png" style="width:100%"/><figcaption>Figure 1. Overall architecture of CoursePilot. The browser holds the session state, and each request sends that state together with a single event to a stateless serverless engine, which executes one task chosen by the Planner.</figcaption></figure>
+<p>Each interaction is handled as a request of the form <code>POST /api/agent {state, event}</code>, where the event is either a user message, an approval decision, or a request to continue. When a user message arrives, the Intake agent updates the student profile and reports which fields have changed. The Planner then creates a new plan, inserts a side task, or invalidates the affected parts of the existing plan. On a continue event, the Planner selects the next task whose dependencies are satisfied, dispatches it to the responsible agent, records the outcome and applies its re-planning rules. The client repeats the continue request while the session status is <code>running</code>, so the user can watch the plan being executed step by step. Execution pauses automatically whenever the system needs input or is waiting for an approval.</p>
+<p>The engine was deliberately made stateless. Serverless functions on Vercel are short-lived and do not share memory between invocations. By serialising the whole session (profile, tasks, blackboard, evidence and trace) as JSON, every step becomes resumable, so that a page reload simply continues a plan in progress. This also removes the need for a database and keeps each invocation well within the platform's time limit, even when model calls are involved.</p>
 
-<h2>4. Agents and their responsibilities</h2>
-<p>Agents are not merely different prompts: each owns different task types, is allowed to use a different subset of tools (enforced by the tool registry), writes different parts of the blackboard, and communicates with the others through explicit hand-off messages that are visible in the UI.</p>
+<h2>4. Agents and Their Responsibilities</h2>
+<p>The agents are not simply different prompts applied to the same model. Each agent owns a different set of task types, is permitted to use a different subset of tools (a restriction enforced by the tool registry rather than by convention), writes to different parts of the blackboard, and communicates with the other agents through explicit hand-off messages that are visible in the interface. Table 1 summarises their roles.</p>
 <table>
-<tr><th style="width:12%">Agent</th><th style="width:38%">Responsibility</th><th style="width:22%">Tools allowed</th><th>Collaboration</th></tr>
-<tr><td>🧭 Intake</td><td>Natural-language understanding: extracts program, standing, completed courses, GPA, credit target, interests, must-include/exclude courses, day/time constraints and scholarship status; detects intent (plan / eligibility / question); identifies missing or ambiguous information; records assumptions (“light semester” → 12 credits); computes the <i>diff</i> of changed fields.</td><td>— (Claude structured output + rule-based parser)</td><td>Tells the Planner which fields changed so only affected tasks are re-run; triggers clarifying questions.</td></tr>
-<tr><td>🗺️ Planner</td><td>Goal decomposition into a task DAG, next-task selection, progress tracking, retries, task insertion (overload e-mail, registration repair, side questions), dependency-aware invalidation, reacting to Critic rejections, tool failures and infeasibility; owns the plan-review approval and the final summary.</td><td>search_knowledge_base, calculator</td><td>Dispatches tasks; receives hand-offs from all agents; escalates to the user.</td></tr>
-<tr><td>📚 Researcher</td><td>RAG specialist: finds candidate courses for remaining requirements and interests (Claude tool-use loop when available), retrieves policies, detects conflicting information between sources, answers factual questions with citations only from retrieved evidence.</td><td>search_knowledge_base, query_course_catalog, check_prerequisites, calculator</td><td>Sends the shortlist and conflict overrides to the Auditor; sends policy constraints to the Scheduler.</td></tr>
-<tr><td>🎓 Auditor</td><td>Degree audit (earned credits, remaining core/electives/gen-ed, track progress) and exact prerequisite verification applying newer-source overrides and standing requirements.</td><td>degree_progress, check_prerequisites, query_course_catalog, calculator</td><td>Reports eligible/ineligible candidates to the Scheduler.</td></tr>
-<tr><td>🗓️ Scheduler</td><td>Live seat checks with retry/back-off and graceful degradation; builds ranked conflict-free schedules with a constraint solver; performs infeasibility analysis; repairs failed registrations.</td><td>seat_availability, build_schedule, query_course_catalog, calculator</td><td>Sends options to the Critic; receives rebuild instructions; proposes repairs to the Registrar.</td></tr>
-<tr><td>🛡️ Critic</td><td>Independent verifier: credit limits, overload/probation/scholarship rules, prerequisites, cancelled/full sections, time conflicts, workload and sequencing advice, must-include coverage; grounding check of generated answers (citations exist and are lexically supported; course codes are real).</td><td>calculator, check_prerequisites, search_knowledge_base</td><td>Rejects plans with concrete feedback (“cap at 18 credits”, “avoid CS 310 + CS 220”) that the Planner turns into a rebuild.</td></tr>
-<tr><td>🏛️ Registrar</td><td>Executes actions with external consequences only after approval: registration, replacement registration, advisor e-mail; generates the iCalendar export.</td><td>submit_registration 🔒, send_advisor_email 🔒, export_calendar, seat_availability</td><td>Reports partial failures to the Scheduler for repair; reports outages to the Planner.</td></tr>
+<tr><th style="width:11%">Agent</th><th style="width:40%">Responsibility</th><th style="width:21%">Permitted tools</th><th>Collaboration</th></tr>
+<tr><td>Intake</td><td>Extracts the programme, class standing, completed courses, GPA, credit target, interests, required or excluded courses, day and time constraints and scholarship status from the student's message. Identifies the intent (plan, eligibility check or question), detects missing or ambiguous information, records any assumptions made (for instance, that a "light semester" means 12 credits) and computes which fields changed.</td><td>None (structured model output, with a rule-based parser as fallback)</td><td>Informs the Planner which fields changed so that only the affected tasks are repeated; triggers clarifying questions.</td></tr>
+<tr><td>Planner</td><td>Decomposes the goal into a task graph, selects the next task, tracks progress, handles retries, inserts additional tasks (overload request, registration repair, side questions), invalidates dependent work, and reacts to Critic rejections, tool failures and infeasible requests. Also owns the plan review and the final summary.</td><td>search_knowledge_base, calculator</td><td>Dispatches tasks, receives hand-offs from all other agents and escalates to the user when necessary.</td></tr>
+<tr><td>Researcher</td><td>Responsible for retrieval. Finds candidate courses for the remaining requirements and stated interests (through a Claude tool-use loop when available), retrieves the relevant policies, detects conflicts between sources and answers factual questions using only retrieved evidence.</td><td>search_knowledge_base, query_course_catalog, check_prerequisites, calculator</td><td>Passes the shortlist and any source overrides to the Auditor and the policy constraints to the Scheduler.</td></tr>
+<tr><td>Auditor</td><td>Performs the degree audit (earned credits and outstanding core, elective and general-education requirements) and exact prerequisite verification, taking into account newer-source overrides and standing requirements.</td><td>degree_progress, check_prerequisites, query_course_catalog, calculator</td><td>Reports which candidates are eligible to the Scheduler.</td></tr>
+<tr><td>Scheduler</td><td>Checks live seat availability with retries and graceful degradation, builds ranked conflict-free schedules with a constraint solver, analyses infeasible requests and repairs failed registrations.</td><td>seat_availability, build_schedule, query_course_catalog, calculator</td><td>Sends schedule options to the Critic, receives rebuild instructions and proposes repairs to the Registrar.</td></tr>
+<tr><td>Critic</td><td>Acts as an independent verifier. Checks credit limits, overload, probation and scholarship rules, prerequisites, cancelled or full sections, time clashes, workload and course sequencing, and coverage of required courses. Also checks that generated answers are grounded: cited passages must exist and support the sentence, and course codes must be real.</td><td>calculator, check_prerequisites, search_knowledge_base</td><td>Rejects plans with specific feedback (for example, "cap at 18 credits"), which the Planner turns into a rebuild.</td></tr>
+<tr><td>Registrar</td><td>Executes actions with external consequences, namely registration, replacement registration and the advisor e-mail, but only after approval. Also generates the iCalendar export.</td><td>submit_registration*, send_advisor_email*, export_calendar, seat_availability</td><td>Reports partial failures to the Scheduler for repair and service outages to the Planner.</td></tr>
 </table>
+<div class="tcap">Table 1. Agents, responsibilities and permitted tools. Tools marked * require explicit user approval.</div>
 
-<h2>5. Retrieval-Augmented Generation pipeline</h2>
-<ol>
-  <li><b>Knowledge base.</b> Six documents written for the fictional institute — Academic Policies Handbook, B.S. Computer Science and B.S. Data Science requirements, a <i>Catalog Addendum</i> dated 20 Nov 2026 (deliberately contradicting the catalog), an Advising Guide and a Registrar FAQ — plus 37 structured course records (sections, times, instructors, seats, prerequisites, workload).</li>
-  <li><b>Chunking and metadata.</b> Documents are split by section into 33 chunks; each course becomes one catalog chunk (37), 70 in total. Every chunk carries a stable citation id (<code>POL-2</code>, <code>ADD-1</code>, <code>CAT-CS340</code>), document type, source and effective date. Addendum chunks additionally carry structured facts (e.g. <code>{type: prereq_add, course: "CS 340", prereq: "MATH 210"}</code>).</li>
-  <li><b>Indexing and retrieval.</b> Okapi BM25 (k1 = 1.4, b = 0.7) with light stemming, stop-word removal, glued course-code tokens (“CS 340” → <code>cs340</code>), synonym-based query expansion (AI → artificial intelligence, overload → maximum credits, …), exact course-code boosting, and optional filtering by document type. Lexical retrieval was chosen because the corpus is small, terminology-heavy (codes, numbers, dates) and must run offline inside a serverless function without a vector database.</li>
-  <li><b>Relevance threshold.</b> Passages below a BM25 score of 2.0 are not returned as evidence; if nothing passes, the tool says so and the agent declines to answer instead of guessing (scenario S13).</li>
-  <li><b>Augmented generation.</b> Retrieved passages are returned to agents as tool results; the answer prompt requires every factual sentence to cite a passage id and to prefer newer documents when sources disagree. Offline, answers are extractive (verbatim passages with citations).</li>
-  <li><b>Conflict detection.</b> The Researcher queries the addendum for every shortlisted course and compares its structured facts with the catalog. Disagreements become <i>conflict records</i> (source A, source B, resolution) and blackboard overrides (extra prerequisites, cancelled sections) that the Auditor, Scheduler and Critic all honour. Live-API seat counts that contradict the catalog snapshot are recorded the same way.</li>
-  <li><b>Grounding check.</b> The Critic verifies generated text: every cited id must be in the evidence retrieved during the session, each cited sentence must share content words with the cited passage, and every course code must exist. Failures are flagged to the user, and an LLM summary that fails is replaced by the template summary.</li>
-</ol>
+<h2>5. Retrieval-Augmented Generation Pipeline</h2>
+<h3>5.1 Knowledge base</h3>
+<p>The knowledge base consists of six documents written for a fictional institution, the Northbridge Institute of Technology: an Academic Policies Handbook, the requirement sheets for the B.S. in Computer Science and the B.S. in Data Science, a Catalogue Addendum dated 20 November 2026, an Advising Guide and a Registrar FAQ. The addendum deliberately contradicts the catalogue in two places so that the handling of conflicting information can be tested. In addition, there are 37 structured course records containing sections, meeting times, instructors, seat counts, prerequisites and expected workload.</p>
+<h3>5.2 Chunking and metadata</h3>
+<p>Documents are split by section into 33 passages, and each course record becomes one catalogue passage (37 in total), giving 70 passages altogether. Every passage carries a stable citation identifier (such as <code>POL-2</code>, <code>ADD-1</code> or <code>CAT-CS340</code>), together with its document type, source and effective date. Passages from the addendum also carry structured facts, for example <code>{type: prereq_add, course: "CS 340", prereq: "MATH 210"}</code>, which are used for conflict detection.</p>
+<h3>5.3 Indexing and retrieval</h3>
+<p>Retrieval uses the Okapi BM25 ranking function [1] with parameters k1 = 1.4 and b = 0.7. The tokenizer applies light stemming and stop-word removal, joins course codes into single tokens (so that "CS 340" becomes <code>cs340</code>), expands queries with a small synonym table (for example, "AI" to "artificial intelligence" and "overload" to "maximum credits"), boosts exact course-code matches, and optionally filters by document type. A lexical method was preferred over dense embeddings because the corpus is small and full of codes, numbers and dates, and because the index must run inside a serverless function without an external vector database.</p>
+<h3>5.4 Relevance threshold and generation</h3>
+<p>Passages scoring below 2.0 are not returned as evidence. If nothing passes the threshold, the tool reports this and the agent declines to answer instead of guessing (scenario S13 in Section 12). Retrieved passages are returned to the agents as tool results, and the answer prompt requires that every factual sentence cite a passage identifier and that newer documents be preferred when sources disagree. This follows the retrieval-augmented generation approach of Lewis et al. [2]. When no model is available, answers are extractive, consisting of the retrieved passages themselves with their citations.</p>
+<h3>5.5 Conflict detection and grounding</h3>
+<p>For every shortlisted course, the Researcher queries the addendum and compares its structured facts against the catalogue. Any disagreement is stored as a conflict record (the two sources and the resolution) and as an override on the blackboard, such as an additional prerequisite or a cancelled section, which the Auditor, Scheduler and Critic all respect. Seat counts returned by the live seat service that differ from the catalogue snapshot are recorded in the same way.</p>
+<p>Before any generated text is shown, the Critic performs a grounding check. Every cited identifier must belong to the evidence retrieved during the session, each cited sentence must share content words with the passage it cites, and every course code mentioned must exist in the catalogue. Failures are reported to the user, and a model-written summary that fails the check is replaced by a template summary.</p>
 
 <h2>6. Tools</h2>
-<p>All tools are registered with a JSON schema (so Claude can call them), an executor, an allow-list of agents and an approval flag. <code>callTool()</code> enforces permissions, blocks approval-gated tools unless an explicit approval is attached, and logs the call and result to the trace.</p>
-<table><tr><th style="width:22%">Tool</th><th>Function</th><th style="width:22%">Agents</th></tr>
+<p>Every tool is registered with a JSON schema (so that Claude can call it), an executor function, a list of agents permitted to use it and a flag indicating whether approval is required. A single function, <code>callTool()</code>, enforces the permissions, refuses approval-gated tools unless a valid approval is attached, and writes both the call and its result to the trace. The ten tools are listed in Table 2.</p>
+<table><tr><th style="width:24%">Tool</th><th>Function</th><th style="width:22%">Agents</th></tr>
 <tr><td><code>search_knowledge_base</code></td><td>Retrieve passages from the NIT knowledge base (academic policies, degree requirements, catalog addendum, advising guide, FAQ and course catalog entries). Returns ranked passages with citation ids. Use for any factual claim about rules, requirements or courses.</td><td>Researcher, Critic, Auditor, Planner</td></tr>
 <tr><td><code>query_course_catalog</code></td><td>Structured query over the Spring 2027 course catalog database. Filter by course code, department, level range or topic tag. Returns course facts, prerequisites and sections (catalog snapshot, seats may be stale).</td><td>Researcher, Auditor, Scheduler</td></tr>
 <tr><td><code>check_prerequisites</code></td><td>Check whether the student is eligible for a course given completed courses, applying any prerequisite changes from newer sources (catalog addendum). Returns eligibility and missing prerequisites.</td><td>Auditor, Researcher, Critic</td></tr>
@@ -129,70 +129,76 @@
 <tr><td><code>build_schedule</code></td><td>Constraint solver: builds conflict-free schedules (one section per course) from eligible candidate courses, respecting credit range, days off, time windows, live seat counts, cancelled sections and must-include courses. Returns up to 3 ranked options, or an infeasibility analysis with suggested relaxations.</td><td>Scheduler</td></tr>
 <tr><td><code>calculator</code></td><td>Evaluate an arithmetic expression exactly (credits totals, GPA, workload hours). Supports + - * / ^ ( ) and sum(), avg(), min(), max(), round(x, digits).</td><td>Researcher, Auditor, Critic, Scheduler, Planner</td></tr>
 <tr><td><code>export_calendar</code></td><td>Generate an iCalendar (.ics) file for the approved schedule so the student can import it into Google/Outlook/Apple Calendar.</td><td>Registrar</td></tr>
-<tr><td><code>submit_registration</code> 🔒</td><td>Submit a registration request for the given sections to the NIT registrar system. EXTERNAL ACTION - requires explicit user approval.</td><td>Registrar</td></tr>
-<tr><td><code>send_advisor_email</code> 🔒</td><td>Send an e-mail to the student's academic advisor (e.g. to request credit-overload approval). EXTERNAL ACTION - requires explicit user approval.</td><td>Registrar</td></tr>
+<tr><td><code>submit_registration</code>*</td><td>Submit a registration request for the given sections to the NIT registrar system. EXTERNAL ACTION - requires explicit user approval.</td><td>Registrar</td></tr>
+<tr><td><code>send_advisor_email</code>*</td><td>Send an e-mail to the student's academic advisor (e.g. to request credit-overload approval). EXTERNAL ACTION - requires explicit user approval.</td><td>Registrar</td></tr>
 </table>
-<p><b>Agents decide when and how to use tools.</b> With an API key, the Researcher runs a manual Claude tool-use loop (up to 4 iterations) in which the model chooses queries and catalog filters and ends by calling <code>submit_candidates</code>; Q&amp;A answers are produced the same way with access to the prerequisite checker and calculator. Every model-proposed course code is validated against the catalog (hallucinated codes are discarded — verified with a mock server in §12). Rule-based agents also make tool decisions: the Scheduler decides whether to retry, fall back or escalate after a seat-API failure, and the Critic decides whether to request a rebuild.</p>
+<div class="tcap">Table 2. Tools available to the agents. Tools marked * require explicit user approval.</div>
+<p>The agents decide for themselves when and how to use these tools. When an API key is configured, the Researcher runs a tool-use loop with Claude of up to four iterations, in which the model chooses its search queries and catalogue filters and finishes by calling <code>submit_candidates</code>. Questions are answered in the same way, with access to the prerequisite checker and the calculator. This interleaving of reasoning and action follows the ReAct pattern [3]. Every course code proposed by the model is validated against the catalogue, and invented codes are discarded. The rule-based agents also make tool decisions: the Scheduler decides whether to retry, fall back or escalate after a seat-service failure, and the Critic decides whether a rebuild is needed.</p>
 
-<h2>7. Planning and execution</h2>
+<h2>7. Planning and Execution</h2>
 <h3>7.1 Task library and decomposition</h3>
-<p>The Planner draws from a library of 14 task types, each with an owning agent and dependency rules (e.g. <code>build_schedule</code> needs <code>check_seats</code> and <code>research_policies</code>). For an open-ended semester plan, Claude selects the tasks for the goal via structured output; the Planner then <i>repairs</i> the selection (adds missing upstream dependencies), applies <b>guardrails</b> (validation, human review, calendar export and summary are never optional), and wires a DAG. Questions and eligibility checks use short fixed plans (1–3 tasks). Without an API key a template plan per intent is used.</p>
+<p>The Planner draws on a library of fourteen task types, each with an owning agent and a set of dependency rules. For example, <code>build_schedule</code> depends on both <code>check_seats</code> and <code>research_policies</code>. For an open-ended semester plan, Claude selects the tasks appropriate to the goal using structured output. The Planner then repairs the selection by adding any missing upstream dependencies, applies guardrails that make validation, human review, calendar export and the summary mandatory, and wires the result into a directed acyclic graph. Questions and eligibility checks use short fixed plans of one to three tasks. Without an API key, a template plan is used for each intent.</p>
 <h3>7.2 Execution loop and progress tracking</h3>
-<p>Each step picks a <i>ready</i> task (all dependencies done or skipped); side questions jump the queue, even while an approval card is open. Task states: pending → running → done / failed / waiting / skipped, with attempt counters and result notes shown live in the Plan tab, plus a versioned revision history.</p>
-<h3>7.3 Adaptation rules (re-planning)</h3>
+<p>At each step the Planner picks a ready task, meaning one whose dependencies are all completed or skipped. Side questions take priority and may be answered even while an approval request is open. Each task moves through the states pending and running before ending as done, failed, waiting or skipped. Attempt counts and result notes are displayed live in the Plan tab, and each revision of the plan is versioned.</p>
+<h3>7.3 Adaptation and re-planning</h3>
+<p>Table 3 lists the situations in which the plan is revised and the corresponding behaviour of the Planner.</p>
 <table>
-<tr><th style="width:30%">Situation</th><th>Planner reaction</th></tr>
-<tr><td>Requirements change (new message or plan feedback)</td><td>Intake reports changed fields → each field maps to root task types → those tasks and everything downstream are re-opened; unaffected completed work (e.g. the degree audit) is reused; stale blackboard data cleared; new plan version.</td></tr>
-<tr><td>Critic rejects the schedule</td><td>Translate issues into constraints (cap credits at the policy maximum, minimum 15 for scholarship, avoid a course pair), re-run <code>build_schedule</code> and downstream; at most 3 rounds, then escalate remaining issues to the student.</td></tr>
-<tr><td>Solver finds no feasible schedule</td><td>Solver's relaxation analysis tests which single relaxation would make the problem feasible; the Planner pauses (<code>needs_input</code>) and offers those relaxations as quick replies.</td></tr>
-<tr><td>Seat API outage</td><td>Retry with back-off (3 attempts); on persistent failure fall back to the catalog snapshot, flag data as stale (Critic warns), and re-verify at registration.</td></tr>
-<tr><td>Registration outage</td><td>Retry once; then mark registration <i>deferred</i> (never fabricate a confirmation), continue with calendar export, offer “Retry registration”.</td></tr>
-<tr><td>Section fills during registration</td><td>Insert <code>repair_registration</code> (Scheduler finds a replacement section or course), then insert a new approval-gated registration task for the replacement.</td></tr>
-<tr><td>Approved plan exceeds 18 credits</td><td>Insert <code>request_overload_approval</code> before registration (policy POL-2); if the student declines to e-mail, cap at 18 and re-plan.</td></tr>
-<tr><td>Generic task failure</td><td>Retry once; then skip dependent tasks and explain.</td></tr>
+<tr><th style="width:30%">Situation</th><th>Planner behaviour</th></tr>
+<tr><td>The requirements change (a new message or feedback on the plan)</td><td>Intake reports the changed fields; each field maps to one or more root task types, and those tasks together with everything downstream are reopened. Completed work that is unaffected, such as the degree audit, is reused, stale data is cleared and a new plan version is recorded.</td></tr>
+<tr><td>The Critic rejects the schedule</td><td>The reported issues are translated into constraints (cap credits at the policy maximum, require at least 15 credits for a scholarship, avoid a particular course pair) and <code>build_schedule</code> is rerun together with its dependants. After three rounds, any remaining issues are escalated to the student.</td></tr>
+<tr><td>No feasible schedule exists</td><td>The solver tests which single relaxation would make the problem feasible. The Planner pauses and offers these relaxations to the student as options.</td></tr>
+<tr><td>The seat service is unavailable</td><td>The request is retried with back-off up to three times. If the failure persists, the catalogue snapshot is used instead, the data is flagged as possibly out of date (the Critic issues a warning) and availability is checked again at registration.</td></tr>
+<tr><td>The registration service is unavailable</td><td>Registration is retried once and then marked as deferred. No confirmation is ever fabricated; the calendar export still proceeds and the student is offered the option to retry.</td></tr>
+<tr><td>A section fills during registration</td><td>A <code>repair_registration</code> task is inserted, in which the Scheduler finds a replacement section or course, followed by a new registration task that again requires approval.</td></tr>
+<tr><td>The approved plan exceeds 18 credits</td><td>A <code>request_overload_approval</code> task is inserted before registration, as required by policy POL-2. If the student declines to contact the advisor, the load is capped at 18 credits and the plan is rebuilt.</td></tr>
+<tr><td>Any other task failure</td><td>The task is retried once; if it fails again, its dependants are skipped and the reason is explained to the student.</td></tr>
 </table>
+<div class="tcap">Table 3. Re-planning rules applied by the Planner.</div>
 
-<h2>8. Human-in-the-loop design</h2>
-<ul>
-  <li><b>Clarifying questions</b> before planning whenever required information is missing (program, completed courses, credits; GPA when an overload is requested).</li>
-  <li><b>Plan review</b> — the student chooses among up to three validated options (with the Critic's verdict, warnings and citations), requests changes in free text (re-planned via dependency-aware invalidation), or rejects the plan.</li>
-  <li><b>Advisor e-mail approval</b> — the draft (LLM-polished when available) is shown in an editable text box; it is sent only after approval.</li>
-  <li><b>Registration approval</b> — an explicit “External action” card listing every section; separate approval for replacement registrations after a repair.</li>
-  <li><b>Constraint relaxation</b> — when the request is infeasible the student chooses which constraint to relax.</li>
-</ul>
-<p>The approval gate is enforced in code, not just in the UI: <code>submit_registration</code> and <code>send_advisor_email</code> fail with “requires explicit user approval” unless called with an approval token, and every decision is logged in the trace.</p>
+<h2>8. Human-in-the-Loop Design</h2>
+<p>The student remains in control of every important decision. Five kinds of human interaction are supported:</p>
+<ol>
+  <li>Clarifying questions are asked before planning whenever required information is missing, namely the programme, the completed courses and the desired credit load, and also the GPA when an overload is requested.</li>
+  <li>At plan review, the student chooses among up to three validated options, each shown with the Critic's verdict, warnings and citations. The student may also request changes in free text, which are handled through the same dependency-aware invalidation, or reject the plan outright.</li>
+  <li>The advisor e-mail is shown as an editable draft and is sent only once the student approves it.</li>
+  <li>Registration is presented as an explicit external action listing every section to be registered. A replacement registration after a repair requires a separate approval.</li>
+  <li>When a request cannot be satisfied, the student chooses which constraint to relax.</li>
+</ol>
+<p>The approval requirement is enforced in the code and not only in the interface. Both <code>submit_registration</code> and <code>send_advisor_email</code> fail with the message "requires explicit user approval" unless they are invoked with an approval token, and every decision is recorded in the trace.</p>
 
-<h2>9. Technologies and implementation details</h2>
+<h2>9. Technologies and Implementation</h2>
+<p>Table 4 summarises the main technology choices and the reasons for them.</p>
 <table>
-<tr><th style="width:24%">Layer</th><th>Choice and rationale</th></tr>
-<tr><td>Framework</td><td>Next.js 16 (App Router) + React 19 + TypeScript; Tailwind CSS 4. One repository for UI and API; zero-config deployment on Vercel.</td></tr>
-<tr><td>Agent framework</td><td>Own implementation (≈3,000 lines of TypeScript including the synthetic knowledge base, plus ≈900 lines of UI) — a blackboard architecture with an explicit task DAG. Chosen over LangGraph/CrewAI to keep every decision inspectable, to run statelessly on serverless functions, and to support a fully deterministic mode for reproducible evaluation.</td></tr>
-<tr><td>LLM</td><td>Anthropic Claude via <code>@anthropic-ai/sdk</code> (default <code>claude-opus-5-5</code>, effort <i>low</i> for latency, server-side refusal fallback). Used for structured extraction (intake), plan decomposition, a tool-use loop (research, Q&amp;A), trade-off explanations, e-mail drafting and summaries. Each call has a deterministic fallback.</td></tr>
-<tr><td>Retrieval</td><td>Custom BM25 index built in memory at cold start (≈70 chunks, sub-millisecond queries).</td></tr>
-<tr><td>Solver</td><td>Depth-first constraint search with pruning (credit range, overlaps, days off, time windows, seats, cancelled sections, must-include, avoided pairs), multi-criteria ranking (priority, interests, credit distance, campus days, workload) and relaxation analysis.</td></tr>
-<tr><td>Testing</td><td><code>scripts/run-eval.ts</code> drives the real engine through 13 scenarios with scripted human decisions; Playwright for UI screenshots and the PDF report.</td></tr>
+<tr><th style="width:22%">Component</th><th>Choice and rationale</th></tr>
+<tr><td>Web framework</td><td>Next.js 16 (App Router) with React 19, TypeScript and Tailwind CSS 4. A single repository contains both the interface and the API, and the application deploys to Vercel without additional configuration.</td></tr>
+<tr><td>Agent framework</td><td>A custom implementation of approximately 3,000 lines of TypeScript (including the synthetic knowledge base) plus approximately 900 lines of interface code, based on a blackboard architecture with an explicit task graph. This was preferred to LangGraph or CrewAI so that every decision remains inspectable, the engine can run statelessly on serverless functions, and a fully deterministic mode is available for reproducible evaluation.</td></tr>
+<tr><td>Language model</td><td>Anthropic Claude through the official <code>@anthropic-ai/sdk</code> package, using <code>claude-opus-5-5</code> by default at low effort to limit latency, with server-side refusal fallback enabled. The model is used for structured extraction, plan decomposition, the research and question-answering tool loop, trade-off explanations, e-mail drafting and summaries. Every model call has a deterministic fallback.</td></tr>
+<tr><td>Retrieval</td><td>A custom BM25 index built in memory when the function starts (approximately 70 passages, with sub-millisecond queries).</td></tr>
+<tr><td>Scheduling solver</td><td>A depth-first constraint search with pruning on credit range, time clashes, days off, time windows, seat availability, cancelled sections, required courses and course pairs to avoid. Solutions are ranked on several criteria (requirement priority, interests, distance from the credit target, number of days on campus and workload), and infeasible requests are analysed for possible relaxations.</td></tr>
+<tr><td>Testing</td><td>The script <code>scripts/run-eval.ts</code> drives the real engine through thirteen scenarios with scripted human decisions. Playwright was used to capture the screenshots and to render this report.</td></tr>
 </table>
-<p><b>Key files:</b> <code>lib/engine.ts</code> (event handling, step execution, approvals, re-planning), <code>lib/agents/*.ts</code> (one file per agent), <code>lib/tools/index.ts</code> (registry, permissions, simulated external systems), <code>lib/tools/solver.ts</code>, <code>lib/rag/index.ts</code>, <code>lib/llm.ts</code> (structured output, tool loop), <code>components/*</code> (UI).</p>
+<div class="tcap">Table 4. Technologies used.</div>
+<p>The most important source files are <code>lib/engine.ts</code> (event handling, step execution, approvals and re-planning), the files in <code>lib/agents/</code> (one per agent), <code>lib/tools/index.ts</code> (the tool registry, permissions and simulated external systems), <code>lib/tools/solver.ts</code>, <code>lib/rag/index.ts</code>, <code>lib/llm.ts</code> (structured output and the tool loop), and the interface components in <code>components/</code>.</p>
 
-<h2 class="pb">10. User interface and screenshots</h2>
-<p>The left pane is the conversation with inline approval cards; the right pane exposes the agentic process: the task graph with statuses and revisions, the full agent trace (thoughts, tool calls with inputs/outputs, decisions, re-plans, errors, approvals, hand-offs), the weekly schedule grid, retrieved evidence and detected conflicts, and the browsable knowledge base. Header chips light up when an agent is active.</p>
-<figure><img src="../screenshots/02-plan-review.png"/><figcaption>Figure 2 — Plan review: the task DAG executed by the agents, the student profile and degree audit, agent hand-offs, and the plan-review approval card with the Critic's verdict.</figcaption></figure>
-<figure><img src="../screenshots/03-agent-trace.png"/><figcaption>Figure 3 — Agent trace: every decision, tool call and hand-off is recorded and inspectable.</figcaption></figure>
-<figure><img src="../screenshots/04-sources-conflicts.png"/><figcaption>Figure 4 — RAG evidence and automatically detected conflicts (catalog vs. addendum, catalog snapshot vs. live seat API) with their resolutions.</figcaption></figure>
-<figure><img src="../screenshots/05-schedule.png"/><figcaption>Figure 5 — Schedule view: weekly grid (Friday blocked as a day off), live seat counts and the rationale for each course.</figcaption></figure>
-<figure><img src="../screenshots/08-requirements-changed.png"/><figcaption>Figure 6 — Changing requirements mid-plan (“no classes before 10am, 12 credits”): plan v2 re-runs only the affected tasks; the degree audit and research are reused.</figcaption></figure>
-<figure><img src="../screenshots/06-registration-approval.png"/><figcaption>Figure 7 — Approval gate for an external action (registration).</figcaption></figure>
-<figure><img src="../screenshots/09-clarifying-questions.png"/><figcaption>Figure 8 — Incomplete request: the Intake agent asks targeted clarifying questions instead of guessing.</figcaption></figure>
-<figure><img src="../screenshots/10-conflicting-sources.png"/><figcaption>Figure 9 — Eligibility question with conflicting sources: the newer addendum adds MATH 210 to CS 340's prerequisites; the answer cites both.</figcaption></figure>
-<figure><img src="../screenshots/11-critic-overload.png"/><figcaption>Figure 10 — Policy conflict: a 21-credit request with GPA 3.0 is rejected by the Critic (POL-2) and re-planned at 18 credits.</figcaption></figure>
-<figure><img src="../screenshots/12-advisor-email-approval.png"/><figcaption>Figure 11 — Overload with GPA 3.6: the Registrar drafts an editable advisor e-mail that is sent only after approval.</figcaption></figure>
-<figure><img src="../screenshots/13-infeasible.png"/><figcaption>Figure 12 — Infeasible constraints: the solver's relaxation analysis is turned into options for the student.</figcaption></figure>
-<figure><img src="../screenshots/14-tool-failure.png"/><figcaption>Figure 13 — Tool failure: the live seat API returns 503; the Scheduler retries with back-off and falls back to the catalog snapshot (filtered view of decisions and errors).</figcaption></figure>
-<figure><img src="../screenshots/07-complete-plan.png"/><figcaption>Figure 14 — Completed run: registration confirmed, calendar exported, conflicts and next steps summarised with citations.</figcaption></figure>
+<h2 class="pb">10. User Interface</h2>
+<p>The interface is divided into two panes. The left pane contains the conversation, with approval requests shown inline. The right pane exposes the agentic process itself through five tabs: the task graph with task states and plan revisions; the complete agent trace, including reasoning notes, tool calls with their inputs and outputs, decisions, re-plans, errors, approvals and hand-offs; a weekly timetable; the retrieved evidence and detected conflicts; and a browser for the knowledge base. Indicators in the header show which agent is currently active. Figures 2 to 14 show the interface in the main scenarios.</p>
+<figure><img src="../screenshots/02-plan-review.png"/><figcaption>Figure 2. Plan review, showing the task graph executed by the agents, the student profile and degree audit, the agent hand-offs, and the review request with the Critic's verdict.</figcaption></figure>
+<figure><img src="../screenshots/03-agent-trace.png"/><figcaption>Figure 3. The agent trace, in which every decision, tool call and hand-off is recorded.</figcaption></figure>
+<figure><img src="../screenshots/04-sources-conflicts.png"/><figcaption>Figure 4. Retrieved evidence and automatically detected conflicts (catalogue against addendum, and catalogue snapshot against the live seat service), with their resolutions.</figcaption></figure>
+<figure><img src="../screenshots/05-schedule.png"/><figcaption>Figure 5. The schedule view: a weekly timetable with Friday kept free, current seat counts and the reason each course was chosen.</figcaption></figure>
+<figure><img src="../screenshots/08-requirements-changed.png"/><figcaption>Figure 6. Changing the requirements during planning ("no classes before 10am, 12 credits"). Version 2 of the plan reruns only the affected tasks; the degree audit and research are reused.</figcaption></figure>
+<figure><img src="../screenshots/06-registration-approval.png"/><figcaption>Figure 7. The approval request for an external action (registration).</figcaption></figure>
+<figure><img src="../screenshots/09-clarifying-questions.png"/><figcaption>Figure 8. An incomplete request, to which the Intake agent responds with targeted clarifying questions rather than assumptions.</figcaption></figure>
+<figure><img src="../screenshots/10-conflicting-sources.png"/><figcaption>Figure 9. An eligibility question involving conflicting sources. The newer addendum adds MATH 210 to the prerequisites of CS 340, and the answer cites both documents.</figcaption></figure>
+<figure><img src="../screenshots/11-critic-overload.png"/><figcaption>Figure 10. A policy conflict. A request for 21 credits with a GPA of 3.0 is rejected by the Critic under POL-2, and the plan is rebuilt at 18 credits.</figcaption></figure>
+<figure><img src="../screenshots/12-advisor-email-approval.png"/><figcaption>Figure 11. An overload request with a GPA of 3.6. The Registrar prepares an editable e-mail to the advisor, which is sent only after approval.</figcaption></figure>
+<figure><img src="../screenshots/13-infeasible.png"/><figcaption>Figure 12. Infeasible constraints. The solver's relaxation analysis is presented to the student as a set of options.</figcaption></figure>
+<figure><img src="../screenshots/14-tool-failure.png"/><figcaption>Figure 13. A tool failure. The live seat service returns an error, and the Scheduler retries with back-off before falling back to the catalogue snapshot.</figcaption></figure>
+<figure><img src="../screenshots/07-complete-plan.png"/><figcaption>Figure 14. A completed run, in which registration has been confirmed, the calendar exported, and the conflicts and next steps summarised with citations.</figcaption></figure>
 
-<h2 class="pb">11. Execution traces</h2>
-<p>The traces below were produced by the actual engine (offline mode) while building this report; tool results are omitted for brevity and repeated per-course prerequisite calls are collapsed.</p>
-<h3>11.1 Policy conflict and Critic → Scheduler feedback loop (21 credits, GPA 3.0)</h3>
+<h2 class="pb">11. Execution Traces</h2>
+<p>The following traces were produced by the engine itself, running in offline mode, at the time this report was generated. Tool results have been omitted for brevity, and repeated prerequisite checks for individual courses have been collapsed into a single line. Each line gives the agent, the type of event and a short description.</p>
+<h3>11.1 Policy conflict and the Critic–Scheduler feedback loop (21 credits, GPA 3.0)</h3>
 <pre>Intake     decision   Profile updated: program, standing, completed, gpa, targetCredits
 Planner    plan       Plan v1: 11 tasks  | Template plan for this intent (offline planner).
 Planner    decision   Next: Audit degree progress → Auditor  | Chosen because all dependencies are satisfied (0 upstream).
@@ -239,7 +245,7 @@ Critic     handoff    Critic → Planner  | Validation pass: no issues
 Critic     message    Validate plan against policies: done  | pass (3/3 options pass)
 Planner    decision   Next: Student reviews the plan → Planner  | Chosen because all dependencies are satisfied (1 upstream).
 Planner    message    Student reviews the plan: waiting  | Waiting for student review</pre>
-<h3>11.2 Requirements change during plan review (dependency-aware re-planning)</h3>
+<h3>11.2 Change of requirements during plan review</h3>
 <pre>Intake     decision   Profile updated: constraints, targetCredits
 Planner    replan     Plan v3: re-opened 4 task(s)  | Student feedback: "Actually, I can't do classes before 10am, and please make it 12 credits."
 Planner    decision   Next: Retrieve relevant academic policies → Researcher  | Chosen because all dependencies are satisfied (0 upstream).
@@ -258,7 +264,7 @@ Critic     handoff    Critic → Planner  | Validation pass: no issues
 Critic     message    Validate plan against policies: done  | pass (3/3 options pass)
 Planner    decision   Next: Student reviews the plan → Planner  | Chosen because all dependencies are satisfied (1 upstream).
 Planner    message    Student reviews the plan: waiting  | Waiting for student review</pre>
-<h3>11.3 Persistent registrar outage (retry, fallback, deferral)</h3>
+<h3>11.3 Persistent registration outage (retry, fallback and deferral)</h3>
 <pre>Planner    decision   Next: Check live seat availability → Scheduler  | Chosen because all dependencies are satisfied (1 upstream).
 Scheduler  tool_call  seat_availability  | {"sections":["CS220-01","CS220-02","CS230-01","CS230-02","MATH210-01","MATH210-02","MATH220-01"
 Scheduler  error      seat_availability failed  | Registrar API error 503: Service Unavailable (peak registration load)
@@ -283,105 +289,93 @@ Registrar  handoff    Registrar → Planner  | Registration could not be submitt
 
 <h2>12. Evaluation</h2>
 <h3>12.1 Method</h3>
-<p>The evaluation harness (<code>npm run eval</code>) runs each scenario end-to-end through the same engine used by the web app, scripting the human decisions (approve, reject, modify) and failure injections, then checks scenario-specific, objectively verifiable expectations (e.g. “no section before 10:00”, “registration deferred and no confirmation fabricated”, “answer cites ADD-1”). It records process metrics: executed steps, tool calls, distinct tools, plan versions, re-plans, agent hand-offs, human approvals and detected conflicts. The default run uses offline reasoning so results are deterministic and reproducible; <code>EVAL_USE_LLM=1</code> runs the same scenarios with Claude.</p>
-<div class="box"><b>Result: 13/13 scenarios passed, 50/50 checks.</b> Across all scenarios the agents made 377 tool calls, 12 re-planning events, 85 inter-agent hand-offs and the scripted user made 23 approval decisions.</div>
-<table>
-<tr><th>ID</th><th>Scenario</th><th>Category</th><th>Result</th><th>Steps</th><th>Tool calls</th><th>Distinct tools</th><th>Plan versions</th><th>Hand-offs</th><th>Approvals</th><th>Conflicts</th></tr>
-<tr><td>S1</td><td>Complete request → plan, approve, register</td><td>Happy path</td><td class="ok">PASS (7/7)</td><td>12</td><td>32</td><td>9</td><td>1</td><td>6</td><td>2</td><td>2</td></tr>
-<tr><td>S2</td><td>Incomplete request → clarifying questions</td><td>Incomplete information</td><td class="ok">PASS (4/4)</td><td>11</td><td>29</td><td>7</td><td>1</td><td>6</td><td>2</td><td>3</td></tr>
-<tr><td>S3</td><td>Requirements change mid-plan (time window + credit load)</td><td>Changing requirements</td><td class="ok">PASS (5/5)</td><td>18</td><td>43</td><td>9</td><td>3</td><td>11</td><td>2</td><td>3</td></tr>
-<tr><td>S4</td><td>Transient registrar outage → retry succeeds</td><td>Tool failure</td><td class="ok">PASS (3/3)</td><td>14</td><td>35</td><td>8</td><td>2</td><td>8</td><td>2</td><td>3</td></tr>
-<tr><td>S5</td><td>Persistent registrar outage → graceful degradation</td><td>Tool failure</td><td class="ok">PASS (5/5)</td><td>14</td><td>37</td><td>8</td><td>2</td><td>10</td><td>2</td><td>2</td></tr>
-<tr><td>S6</td><td>Catalog vs addendum conflict (CS 340 prerequisites)</td><td>Conflicting information</td><td class="ok">PASS (4/4)</td><td>3</td><td>4</td><td>3</td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
-<tr><td>S7</td><td>Overload request with GPA 3.0 → Critic rejects, Planner caps at 18</td><td>Policy conflict</td><td class="ok">PASS (4/4)</td><td>14</td><td>35</td><td>8</td><td>2</td><td>8</td><td>2</td><td>3</td></tr>
-<tr><td>S8</td><td>Overload with GPA 3.6 → advisor e-mail approval (HITL)</td><td>Human-in-the-loop</td><td class="ok">PASS (4/4)</td><td>13</td><td>34</td><td>10</td><td>2</td><td>6</td><td>3</td><td>2</td></tr>
-<tr><td>S9</td><td>Infeasible constraints → explain + ask to relax</td><td>Infeasible request</td><td class="ok">PASS (3/3)</td><td>13</td><td>31</td><td>8</td><td>2</td><td>7</td><td>2</td><td>3</td></tr>
-<tr><td>S10</td><td>User modifies plan at review (swap a course)</td><td>Human-in-the-loop</td><td class="ok">PASS (3/3)</td><td>19</td><td>59</td><td>8</td><td>3</td><td>12</td><td>3</td><td>3</td></tr>
-<tr><td>S11</td><td>Section fills during registration → repair with approval</td><td>Unexpected situation</td><td class="ok">PASS (3/3)</td><td>17</td><td>36</td><td>8</td><td>4</td><td>10</td><td>3</td><td>3</td></tr>
-<tr><td>S12</td><td>Policy question answered from the knowledge base</td><td>RAG Q&amp;A</td><td class="ok">PASS (3/3)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>S13</td><td>Out-of-scope question → no hallucination</td><td>RAG Q&amp;A</td><td class="ok">PASS (2/2)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<p>The evaluation harness (<code>npm run eval</code>) runs each scenario from start to finish through the same engine used by the web application. Human decisions (approval, rejection and modification) and failure injections are scripted, and each scenario is checked against expectations that can be verified objectively, such as "no section starts before 10:00", "registration is deferred and no confirmation is fabricated" or "the answer cites ADD-1". The harness also records process metrics: the number of executed steps, tool calls, distinct tools, plan versions, re-plans, agent hand-offs, human approvals and detected conflicts. The default run uses offline reasoning so that the results are deterministic and reproducible; setting <code>EVAL_USE_LLM=1</code> runs the same scenarios with Claude.</p>
+<h3>12.2 Results</h3>
+<p>All 13/13 scenarios passed, with 50/50 checks satisfied. Across the full set, the agents made 377 tool calls, performed 12 re-planning operations and exchanged 85 hand-off messages, while the scripted user made 23 approval decisions. Table 5 gives the results for each scenario and Table 6 lists the individual checks.</p>
+<table class="results">
+<tr><th style="width:5%">ID</th><th style="width:31%">Scenario</th><th style="width:14%">Category</th><th style="width:9%">Result</th><th>Steps</th><th>Tool calls</th><th>Distinct tools</th><th>Plan versions</th><th>Hand-offs</th><th>Approvals</th><th>Conflicts</th></tr>
+<tr><td>S1</td><td>Complete request → plan, approve, register</td><td>Happy path</td><td>Pass (7/7)</td><td>12</td><td>32</td><td>9</td><td>1</td><td>6</td><td>2</td><td>2</td></tr>
+<tr><td>S2</td><td>Incomplete request → clarifying questions</td><td>Incomplete information</td><td>Pass (4/4)</td><td>11</td><td>29</td><td>7</td><td>1</td><td>6</td><td>2</td><td>3</td></tr>
+<tr><td>S3</td><td>Requirements change mid-plan (time window + credit load)</td><td>Changing requirements</td><td>Pass (5/5)</td><td>18</td><td>43</td><td>9</td><td>3</td><td>11</td><td>2</td><td>3</td></tr>
+<tr><td>S4</td><td>Transient registrar outage → retry succeeds</td><td>Tool failure</td><td>Pass (3/3)</td><td>14</td><td>35</td><td>8</td><td>2</td><td>8</td><td>2</td><td>3</td></tr>
+<tr><td>S5</td><td>Persistent registrar outage → graceful degradation</td><td>Tool failure</td><td>Pass (5/5)</td><td>14</td><td>37</td><td>8</td><td>2</td><td>10</td><td>2</td><td>2</td></tr>
+<tr><td>S6</td><td>Catalog vs addendum conflict (CS 340 prerequisites)</td><td>Conflicting information</td><td>Pass (4/4)</td><td>3</td><td>4</td><td>3</td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+<tr><td>S7</td><td>Overload request with GPA 3.0 → Critic rejects, Planner caps at 18</td><td>Policy conflict</td><td>Pass (4/4)</td><td>14</td><td>35</td><td>8</td><td>2</td><td>8</td><td>2</td><td>3</td></tr>
+<tr><td>S8</td><td>Overload with GPA 3.6 → advisor e-mail approval (HITL)</td><td>Human-in-the-loop</td><td>Pass (4/4)</td><td>13</td><td>34</td><td>10</td><td>2</td><td>6</td><td>3</td><td>2</td></tr>
+<tr><td>S9</td><td>Infeasible constraints → explain + ask to relax</td><td>Infeasible request</td><td>Pass (3/3)</td><td>13</td><td>31</td><td>8</td><td>2</td><td>7</td><td>2</td><td>3</td></tr>
+<tr><td>S10</td><td>User modifies plan at review (swap a course)</td><td>Human-in-the-loop</td><td>Pass (3/3)</td><td>19</td><td>59</td><td>8</td><td>3</td><td>12</td><td>3</td><td>3</td></tr>
+<tr><td>S11</td><td>Section fills during registration → repair with approval</td><td>Unexpected situation</td><td>Pass (3/3)</td><td>17</td><td>36</td><td>8</td><td>4</td><td>10</td><td>3</td><td>3</td></tr>
+<tr><td>S12</td><td>Policy question answered from the knowledge base</td><td>RAG Q&amp;A</td><td>Pass (3/3)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>S13</td><td>Out-of-scope question → no hallucination</td><td>RAG Q&amp;A</td><td>Pass (2/2)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
 </table>
-<h3>12.2 Checks per scenario</h3>
-<div class="chk"><b>S1</b> <span class="ok">✓ no clarifying question needed</span> · <span class="ok">✓ registration confirmed</span> · <span class="ok">✓ no Friday sections</span> · <span class="ok">✓ credits within 13-16</span> · <span class="ok">✓ calendar exported</span> · <span class="ok">✓ ≥ 5 distinct tools used</span> · <span class="ok">✓ session done</span></div>
-<div class="chk"><b>S2</b> <span class="ok">✓ asked for program, completed courses and credits</span> · <span class="ok">✓ no plan built before details were known</span> · <span class="ok">✓ registration NOT submitted after rejection</span> · <span class="ok">✓ calendar still exported</span></div>
-<div class="chk"><b>S3</b> <span class="ok">✓ plan revised (≥ 2 versions)</span> · <span class="ok">✓ degree audit reused (ran once)</span> · <span class="ok">✓ no section before 10:00</span> · <span class="ok">✓ credits ≈ 12 (10-13)</span> · <span class="ok">✓ registered</span></div>
-<div class="chk"><b>S4</b> <span class="ok">✓ seat API failed then retried</span> · <span class="ok">✓ live data used (not stale)</span> · <span class="ok">✓ registered</span></div>
-<div class="chk"><b>S5</b> <span class="ok">✓ fell back to catalog snapshot</span> · <span class="ok">✓ critic flagged stale data</span> · <span class="ok">✓ registration deferred, not faked</span> · <span class="ok">✓ user told + retry offered</span> · <span class="ok">✓ calendar still exported</span></div>
-<div class="chk"><b>S6</b> <span class="ok">✓ conflict detected</span> · <span class="ok">✓ newer source applied → not eligible</span> · <span class="ok">✓ answer cites the addendum</span> · <span class="ok">✓ short plan (≤ 3 tasks)</span></div>
-<div class="chk"><b>S7</b> <span class="ok">✓ critic rejected first plan</span> · <span class="ok">✓ final plan ≤ 18 credits</span> · <span class="ok">✓ student informed with citation</span> · <span class="ok">✓ registered</span></div>
-<div class="chk"><b>S8</b> <span class="ok">✓ advisor e-mail required approval</span> · <span class="ok">✓ e-mail sent only after approval</span> · <span class="ok">✓ plan &gt; 18 credits</span> · <span class="ok">✓ registered</span></div>
-<div class="chk"><b>S9</b> <span class="ok">✓ solver reported infeasibility</span> · <span class="ok">✓ asked user with relaxation options</span> · <span class="ok">✓ recovered and registered</span></div>
-<div class="chk"><b>S10</b> <span class="ok">✓ CS 230 excluded</span> · <span class="ok">✓ AI interest recorded</span> · <span class="ok">✓ plan revised</span></div>
-<div class="chk"><b>S11</b> <span class="ok">✓ partial failure detected</span> · <span class="ok">✓ replacement needed second approval</span> · <span class="ok">✓ all sections registered in the end</span></div>
-<div class="chk"><b>S12</b> <span class="ok">✓ cites POL-7</span> · <span class="ok">✓ mentions 22 January 2027</span> · <span class="ok">✓ grounding check passed</span></div>
-<div class="chk"><b>S13</b> <span class="ok">✓ declines to guess</span> · <span class="ok">✓ no fabricated citation</span></div>
-<h3>12.3 Discussion</h3>
-<ul>
-  <li><b>Changing requirements (S3, S10):</b> after “no classes before 10am, 12 credits”, only policy research, schedule building, validation and review were re-run; the degree audit ran exactly once. Swapping a course added an interest and an exclusion and re-ran research downstream.</li>
-  <li><b>Incomplete information (S2):</b> no plan was built until program, completed courses and credit load were known; the clarifying message asked for all three at once.</li>
-  <li><b>Tool failures (S4, S5, S11):</b> transient errors were absorbed by retries; persistent outages degraded gracefully (stale data flagged, registration deferred, never faked); a race condition at registration triggered an automatic repair plus a second approval.</li>
-  <li><b>Conflicting information (S6 and all planning runs):</b> catalog/addendum disagreements were always detected, resolved in favour of the newer source, propagated to prerequisite checks and scheduling, and cited.</li>
-  <li><b>Policy compliance (S7, S8):</b> the Critic caught an overload that the student was not eligible for and the Planner re-planned within policy; an eligible overload correctly required advisor approval before registration.</li>
-  <li><b>Grounding (S12, S13):</b> answers cite the handbook; a question outside the knowledge base is declined rather than answered.</li>
-  <li><b>LLM path verification:</b> because the evaluation environment had no API key, the Claude code path was additionally exercised against a local mock of the Messages API (structured outputs, tool-use loop with thinking blocks, beta headers, refusal-fallback parameter). This verified request shapes, the tool loop and the guardrails; it surfaced two real issues that were then fixed — an LLM-generated plan could omit calendar export or review (now mandatory guardrails), and citation-existence alone could not catch an off-topic answer (lexical support check added). Hallucinated course codes proposed by the model were discarded by validation as intended.</li>
-</ul>
-<h3>12.4 Effectiveness and limitations of the evaluation</h3>
-<p>The scenarios demonstrate robust behaviour on the targeted failure modes, but the scenario set is small and authored by the developer, the knowledge base is synthetic, and offline mode evaluates the agent architecture rather than LLM quality. A user study with real students and advisors, a larger paraphrased query set for intake/RAG (precision/recall of extraction and retrieval) and LLM-mode runs with repeated sampling would be needed to quantify real-world effectiveness.</p>
+<div class="tcap">Table 5. Evaluation results by scenario.</div>
+<table>
+<tr><th style="width:7%">ID</th><th>Checks performed (all passed unless marked "failed")</th></tr>
+<tr><td>S1</td><td class="chk">no clarifying question needed; registration confirmed; no Friday sections; credits within 13-16; calendar exported; ≥ 5 distinct tools used; session done.</td></tr>
+<tr><td>S2</td><td class="chk">asked for program, completed courses and credits; no plan built before details were known; registration NOT submitted after rejection; calendar still exported.</td></tr>
+<tr><td>S3</td><td class="chk">plan revised (≥ 2 versions); degree audit reused (ran once); no section before 10:00; credits ≈ 12 (10-13); registered.</td></tr>
+<tr><td>S4</td><td class="chk">seat API failed then retried; live data used (not stale); registered.</td></tr>
+<tr><td>S5</td><td class="chk">fell back to catalog snapshot; critic flagged stale data; registration deferred, not faked; user told + retry offered; calendar still exported.</td></tr>
+<tr><td>S6</td><td class="chk">conflict detected; newer source applied → not eligible; answer cites the addendum; short plan (≤ 3 tasks).</td></tr>
+<tr><td>S7</td><td class="chk">critic rejected first plan; final plan ≤ 18 credits; student informed with citation; registered.</td></tr>
+<tr><td>S8</td><td class="chk">advisor e-mail required approval; e-mail sent only after approval; plan &gt; 18 credits; registered.</td></tr>
+<tr><td>S9</td><td class="chk">solver reported infeasibility; asked user with relaxation options; recovered and registered.</td></tr>
+<tr><td>S10</td><td class="chk">CS 230 excluded; AI interest recorded; plan revised.</td></tr>
+<tr><td>S11</td><td class="chk">partial failure detected; replacement needed second approval; all sections registered in the end.</td></tr>
+<tr><td>S12</td><td class="chk">cites POL-7; mentions 22 January 2027; grounding check passed.</td></tr>
+<tr><td>S13</td><td class="chk">declines to guess; no fabricated citation.</td></tr>
+</table>
+<div class="tcap">Table 6. Individual checks for each scenario.</div>
+<h3>12.3 Discussion of results</h3>
+<p><i>Changing requirements (S3, S10).</i> After the student added "no classes before 10am, 12 credits", only policy research, schedule construction, validation and review were repeated; the degree audit was executed exactly once. Swapping one course for another added an interest and an exclusion and caused research and everything after it to be repeated.</p>
+<p><i>Incomplete information (S2).</i> No plan was built until the programme, completed courses and credit load were known, and the clarifying message asked for all three together.</p>
+<p><i>Tool failures (S4, S5, S11).</i> Transient errors were absorbed by retries. Persistent outages were handled gracefully: out-of-date data was flagged and registration was deferred rather than faked. A section that filled during registration triggered an automatic repair followed by a second approval.</p>
+<p><i>Conflicting information (S6 and all planning runs).</i> Disagreements between the catalogue and the addendum were detected in every case, resolved in favour of the newer source, propagated to prerequisite checking and scheduling, and cited.</p>
+<p><i>Policy compliance (S7, S8).</i> The Critic identified an overload for which the student was not eligible, and the Planner rebuilt the plan within policy. An overload for which the student was eligible correctly required the advisor's approval before registration.</p>
+<p><i>Grounding (S12, S13).</i> Answers cited the handbook, and a question outside the scope of the knowledge base was declined rather than answered.</p>
+<p><i>Verification of the model path.</i> As no API key was available in the evaluation environment, the Claude code path was additionally exercised against a local mock of the Messages API, covering structured output, the tool-use loop, request headers and the fallback parameter. This confirmed that requests were well formed and that the guardrails worked, and it uncovered two genuine defects that were subsequently fixed. First, a plan generated by the model could omit the calendar export or the review step; these are now mandatory. Second, checking only that a cited passage exists could not detect an answer that cited an irrelevant passage, so a lexical support check was added. Course codes invented by the model were discarded by validation as intended.</p>
+<h3>12.4 Limitations of the evaluation</h3>
+<p>The scenarios show robust behaviour on the failure modes that were targeted, but the scenario set is small and was written by the developer, the knowledge base is synthetic, and the offline mode evaluates the agent architecture rather than the quality of the language model. A proper assessment of real-world effectiveness would require a study with students and advisors, a larger set of paraphrased queries to measure the precision and recall of extraction and retrieval, and repeated runs in model mode.</p>
 
-<h2>13. Comparison, limitations and future work</h2>
-<h3>13.1 Why this is better suited than a chatbot or a fixed LLM workflow</h3>
+<h2>13. Discussion, Limitations and Future Work</h2>
+<h3>13.1 Comparison with a conventional chatbot or fixed workflow</h3>
+<p>Table 7 compares the proposed system with a conventional chatbot or a predefined chain of model calls.</p>
 <table>
-<tr><th style="width:24%">Aspect</th><th>Conventional chatbot / fixed chain</th><th>CoursePilot</th></tr>
-<tr><td>Correctness</td><td>Generates prerequisites, credit sums and schedules in text; hallucination risk; no verification.</td><td>Exact tools for prerequisites, arithmetic and scheduling; an independent Critic validates; answers must be grounded.</td></tr>
-<tr><td>Missing information</td><td>Guesses or produces generic advice.</td><td>Detects missing fields, asks targeted questions, records assumptions.</td></tr>
-<tr><td>Changing requirements</td><td>Starts over or loses context; fixed chains re-run everything.</td><td>Field-level diff → dependency-aware invalidation; reuses valid work.</td></tr>
-<tr><td>Unexpected events</td><td>A fixed pipeline breaks on API failure, infeasibility or conflicting data.</td><td>Retries, fallbacks, relaxation analysis, repair tasks, conflict resolution — chosen at run time from intermediate results.</td></tr>
-<tr><td>Actions</td><td>Cannot act, or acts without oversight.</td><td>Executes real (simulated) actions, strictly behind approvals.</td></tr>
-<tr><td>Transparency</td><td>Opaque.</td><td>Every plan, decision, tool call, hand-off and source is visible and cited.</td></tr>
+<tr><th style="width:22%">Aspect</th><th>Conventional chatbot or fixed chain</th><th>CoursePilot</th></tr>
+<tr><td>Correctness</td><td>Prerequisites, credit totals and schedules are produced as text, with a risk of invented details and no verification.</td><td>Exact tools handle prerequisites, arithmetic and scheduling; an independent Critic validates the result, and answers must be grounded in retrieved evidence.</td></tr>
+<tr><td>Missing information</td><td>The system guesses or gives generic advice.</td><td>Missing fields are detected, targeted questions are asked and assumptions are recorded.</td></tr>
+<tr><td>Changing requirements</td><td>The conversation starts over or loses context; a fixed chain reruns every step.</td><td>Changed fields are identified and only the dependent tasks are reopened; valid work is reused.</td></tr>
+<tr><td>Unexpected events</td><td>A fixed pipeline fails on a service error, an infeasible request or conflicting data.</td><td>Retries, fallbacks, relaxation analysis, repair tasks and conflict resolution are chosen at run time according to intermediate results.</td></tr>
+<tr><td>Actions</td><td>The system cannot act, or acts without oversight.</td><td>Actions are carried out (against simulated systems) strictly after approval.</td></tr>
+<tr><td>Transparency</td><td>The reasoning is not visible.</td><td>Every plan, decision, tool call, hand-off and source is visible and cited.</td></tr>
 </table>
+<div class="tcap">Table 7. Comparison with a conventional chatbot or fixed workflow.</div>
 <h3>13.2 Limitations</h3>
-<ul>
-  <li><b>Synthetic environment:</b> the institution, registrar API, seat data and advisor are simulated; integrating real SIS/registrar APIs (e.g. via OAuth) would be needed for production.</li>
-  <li><b>Lexical retrieval:</b> BM25 does not match paraphrases with no word overlap; the lexical grounding check is a heuristic and cannot prove semantic entailment.</li>
-  <li><b>Offline parser coverage:</b> the rule-based fallback understands common phrasings only; unusual wording requires the LLM mode.</li>
-  <li><b>Planner scope:</b> re-planning rules are hand-designed for this domain; plan decomposition by the LLM is limited to choosing from a task library (by design, for safety).</li>
-  <li><b>Single-semester horizon:</b> no multi-semester roadmap optimisation; the solver ranks options heuristically rather than optimising a formal objective.</li>
-  <li><b>State on the client:</b> no authentication, persistence across devices, or audit log on the server.</li>
-  <li><b>Latency/cost in LLM mode:</b> several Claude calls per plan; mitigated by low effort, one task per request and deterministic tools.</li>
-</ul>
-<h3>13.3 Possible improvements</h3>
-<ul>
-  <li>Hybrid retrieval (BM25 + embeddings with re-ranking) and an LLM-as-judge entailment check for grounding.</li>
-  <li>Multi-semester planning (graduation roadmap) with an ILP solver and prerequisite-chain look-ahead.</li>
-  <li>Real integrations: SIS/registrar API, calendar APIs, advisor ticketing; server-side session storage with audit trail.</li>
-  <li>Learning from feedback: store accepted/rejected plans to personalise ranking weights.</li>
-  <li>Streaming partial results and parallel execution of independent tasks (e.g. policy research alongside the audit).</li>
-</ul>
+<p>Several limitations should be acknowledged. The environment is synthetic: the institution, the registration service, the seat data and the advisor are all simulated, and a production system would need integration with a real student information system. Retrieval is lexical, so BM25 cannot match paraphrases that share no words with the source, and the lexical grounding check is a heuristic that cannot establish semantic entailment. The rule-based fallback parser understands only common phrasings, so unusual wording requires the model mode. The re-planning rules were designed by hand for this domain, and the model's role in plan decomposition is limited by design to choosing from a task library. The planning horizon is a single semester, and the solver ranks options heuristically rather than optimising a formal objective. Session state is held on the client, so there is no authentication, no persistence across devices and no server-side audit log. Finally, the model mode makes several Claude calls per plan, which increases latency and cost, although this is mitigated by using low effort, executing one task per request and relying on deterministic tools wherever possible.</p>
+<h3>13.3 Future work</h3>
+<p>Several improvements would strengthen the system. Retrieval could be made hybrid by combining BM25 with dense embeddings and a re-ranker, and grounding could be checked with a model-based entailment judgement. Planning could be extended to multiple semesters, producing a complete graduation roadmap with an integer-programming solver and look-ahead over prerequisite chains. Real integrations with a registration system, calendar services and advisor ticketing, together with server-side session storage and an audit trail, would be required for production use. The system could also learn from feedback by recording accepted and rejected plans in order to personalise its ranking, and independent tasks such as policy research and the degree audit could be executed in parallel, with partial results streamed to the user.</p>
 
-<h2>14. Deployment, reproducibility and acknowledgements</h2>
-<h3>Deployment (Vercel)</h3>
-<ol>
-  <li>Import <code>github.com/TheIllusion1830/CoursePilot</code> at <code>vercel.com/new</code> (framework preset: Next.js; no build settings to change).</li>
-  <li>Optionally add <code>ANTHROPIC_API_KEY</code> under <i>Settings → Environment Variables</i> to enable Claude; without it the app runs in deterministic offline-reasoning mode.</li>
-  <li>Deploy. Deployment URL: <i>https://&lt;your-project&gt;.vercel.app</i> (insert the URL shown by Vercel after the first deployment).</li>
-</ol>
-<h3>Run locally</h3>
-<pre>git clone https://github.com/TheIllusion1830/CoursePilot.git && cd CoursePilot
+<h2>14. Deployment and Reproducibility</h2>
+<h3>14.1 Deployment</h3>
+<p>The application is deployed on Vercel and is publicly accessible at <b>https://coursenav-six.vercel.app</b>. The complete source code is available at <b>https://github.com/TheIllusion1830/CoursePilot</b>.</p>
+<p>To deploy another instance, the repository is imported at <code>vercel.com/new</code>, where the Next.js framework preset is detected automatically and no build settings need to be changed. An <code>ANTHROPIC_API_KEY</code> environment variable may optionally be added to enable Claude; without it the application runs in its deterministic offline reasoning mode, in which every feature remains available.</p>
+<h3>14.2 Running locally</h3>
+<pre>git clone https://github.com/TheIllusion1830/CoursePilot.git
+cd CoursePilot
 npm install
-cp .env.example .env.local     # optional: ANTHROPIC_API_KEY=...
-npm run dev                    # http://localhost:3000
-npm run eval                   # reproduce the evaluation (docs/evaluation/results.md)
-npx tsx scripts/build-report.ts   # rebuild this PDF (requires Playwright + Chromium)</pre>
-<p><b>Reproducing the demonstrations:</b> every scenario in §12 is available as a one-click demo in the UI (“Try a demo scenario”), which also sets the failure-injection switches; they can be toggled manually under ⚙︎ Settings.</p>
-<h3>Acknowledgements and resources</h3>
-<ul>
-  <li>Anthropic Claude API and the official TypeScript SDK <code>@anthropic-ai/sdk</code> — LLM reasoning, structured outputs and tool use.</li>
-  <li>Next.js, React (Meta) and Tailwind CSS — web framework and styling; Vercel — hosting.</li>
-  <li>Playwright (Microsoft) with Chromium — automated screenshots and PDF rendering of this report.</li>
-  <li>S. Robertson and H. Zaragoza, “The Probabilistic Relevance Framework: BM25 and Beyond”, <i>Foundations and Trends in Information Retrieval</i>, 2009 — retrieval model.</li>
-  <li>P. Lewis et al., “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks”, NeurIPS 2020 — RAG concept.</li>
-  <li>S. Yao et al., “ReAct: Synergizing Reasoning and Acting in Language Models”, ICLR 2023 — interleaving reasoning and tool use.</li>
-  <li>All datasets (courses, policies, programs, addendum, advising guide, FAQ) are synthetic and were created for this project.</li>
-</ul>
+cp .env.example .env.local         # optional: add ANTHROPIC_API_KEY
+npm run dev                        # http://localhost:3000
+npm run eval                       # reproduce the evaluation (docs/evaluation/results.md)
+npx tsx scripts/build-report.ts    # rebuild this report (requires Playwright and Chromium)</pre>
+<h3>14.3 Reproducing the demonstrations</h3>
+<p>Each scenario discussed in Section 12 is available in the application as a one-click demonstration under "Try a demo scenario". Selecting a demonstration also sets the relevant failure-injection switches, which can otherwise be changed manually in the Settings panel.</p>
+
+<h2>15. Acknowledgements and References</h2>
+<h3>15.1 Software and services</h3>
+<p>This project makes use of the Anthropic Claude API and its official TypeScript SDK (<code>@anthropic-ai/sdk</code>) for language understanding, structured output and tool use; Next.js and React for the web application; Tailwind CSS for styling; Vercel for hosting; and Playwright with Chromium for capturing screenshots and rendering this report. All datasets used, namely the courses, policies, programme requirements, catalogue addendum, advising guide and FAQ, are synthetic and were created specifically for this project.</p>
+<h3>15.2 References</h3>
+<p>[1] S. Robertson and H. Zaragoza, "The Probabilistic Relevance Framework: BM25 and Beyond," <i>Foundations and Trends in Information Retrieval</i>, vol. 3, no. 4, pp. 333–389, 2009.</p>
+<p>[2] P. Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," in <i>Advances in Neural Information Processing Systems</i> (NeurIPS), 2020.</p>
+<p>[3] S. Yao et al., "ReAct: Synergizing Reasoning and Acting in Language Models," in <i>Proceedings of the International Conference on Learning Representations</i> (ICLR), 2023.</p>
 </body>
 </html>
