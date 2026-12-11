@@ -1,0 +1,492 @@
+{
+  "mode": "offline",
+  "at": "2026-12-11T11:06:45.394Z",
+  "results": [
+    {
+      "id": "S1",
+      "title": "Complete request → plan, approve, register",
+      "category": "Happy path",
+      "passed": true,
+      "checks": [
+        {
+          "name": "no clarifying question needed",
+          "ok": true
+        },
+        {
+          "name": "registration confirmed",
+          "ok": true
+        },
+        {
+          "name": "no Friday sections",
+          "ok": true
+        },
+        {
+          "name": "credits within 13-16",
+          "ok": true
+        },
+        {
+          "name": "calendar exported",
+          "ok": true
+        },
+        {
+          "name": "≥ 5 distinct tools used",
+          "ok": true
+        },
+        {
+          "name": "session done",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 12,
+        "toolCalls": 32,
+        "distinctTools": 9,
+        "planVersions": 1,
+        "replans": 0,
+        "agentHandoffs": 6,
+        "approvals": 2,
+        "conflicts": 2,
+        "evidence": 20,
+        "llmCalls": 0,
+        "ms": 23
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S2",
+      "title": "Incomplete request → clarifying questions",
+      "category": "Incomplete information",
+      "passed": true,
+      "checks": [
+        {
+          "name": "asked for program, completed courses and credits",
+          "ok": true
+        },
+        {
+          "name": "no plan built before details were known",
+          "ok": true
+        },
+        {
+          "name": "registration NOT submitted after rejection",
+          "ok": true
+        },
+        {
+          "name": "calendar still exported",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 11,
+        "toolCalls": 29,
+        "distinctTools": 7,
+        "planVersions": 1,
+        "replans": 0,
+        "agentHandoffs": 6,
+        "approvals": 2,
+        "conflicts": 3,
+        "evidence": 12,
+        "llmCalls": 0,
+        "ms": 43
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S3",
+      "title": "Requirements change mid-plan (time window + credit load)",
+      "category": "Changing requirements",
+      "passed": true,
+      "checks": [
+        {
+          "name": "plan revised (≥ 2 versions)",
+          "ok": true
+        },
+        {
+          "name": "degree audit reused (ran once)",
+          "ok": true
+        },
+        {
+          "name": "no section before 10:00",
+          "ok": true
+        },
+        {
+          "name": "credits ≈ 12 (10-13)",
+          "ok": true
+        },
+        {
+          "name": "registered",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 18,
+        "toolCalls": 43,
+        "distinctTools": 9,
+        "planVersions": 3,
+        "replans": 2,
+        "agentHandoffs": 11,
+        "approvals": 2,
+        "conflicts": 3,
+        "evidence": 19,
+        "llmCalls": 0,
+        "ms": 134
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S4",
+      "title": "Transient registrar outage → retry succeeds",
+      "category": "Tool failure",
+      "passed": true,
+      "checks": [
+        {
+          "name": "seat API failed then retried",
+          "ok": true
+        },
+        {
+          "name": "live data used (not stale)",
+          "ok": true
+        },
+        {
+          "name": "registered",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 14,
+        "toolCalls": 35,
+        "distinctTools": 8,
+        "planVersions": 2,
+        "replans": 1,
+        "agentHandoffs": 8,
+        "approvals": 2,
+        "conflicts": 3,
+        "evidence": 13,
+        "llmCalls": 0,
+        "ms": 103
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S5",
+      "title": "Persistent registrar outage → graceful degradation",
+      "category": "Tool failure",
+      "passed": true,
+      "checks": [
+        {
+          "name": "fell back to catalog snapshot",
+          "ok": true
+        },
+        {
+          "name": "critic flagged stale data",
+          "ok": true
+        },
+        {
+          "name": "registration deferred, not faked",
+          "ok": true
+        },
+        {
+          "name": "user told + retry offered",
+          "ok": true
+        },
+        {
+          "name": "calendar still exported",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 14,
+        "toolCalls": 37,
+        "distinctTools": 8,
+        "planVersions": 2,
+        "replans": 1,
+        "agentHandoffs": 10,
+        "approvals": 2,
+        "conflicts": 2,
+        "evidence": 13,
+        "llmCalls": 0,
+        "ms": 119
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S6",
+      "title": "Catalog vs addendum conflict (CS 340 prerequisites)",
+      "category": "Conflicting information",
+      "passed": true,
+      "checks": [
+        {
+          "name": "conflict detected",
+          "ok": true
+        },
+        {
+          "name": "newer source applied → not eligible",
+          "ok": true
+        },
+        {
+          "name": "answer cites the addendum",
+          "ok": true
+        },
+        {
+          "name": "short plan (≤ 3 tasks)",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 3,
+        "toolCalls": 4,
+        "distinctTools": 3,
+        "planVersions": 1,
+        "replans": 0,
+        "agentHandoffs": 1,
+        "approvals": 0,
+        "conflicts": 2,
+        "evidence": 6,
+        "llmCalls": 0,
+        "ms": 2
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S7",
+      "title": "Overload request with GPA 3.0 → Critic rejects, Planner caps at 18",
+      "category": "Policy conflict",
+      "passed": true,
+      "checks": [
+        {
+          "name": "critic rejected first plan",
+          "ok": true
+        },
+        {
+          "name": "final plan ≤ 18 credits",
+          "ok": true
+        },
+        {
+          "name": "student informed with citation",
+          "ok": true
+        },
+        {
+          "name": "registered",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 14,
+        "toolCalls": 35,
+        "distinctTools": 8,
+        "planVersions": 2,
+        "replans": 1,
+        "agentHandoffs": 8,
+        "approvals": 2,
+        "conflicts": 3,
+        "evidence": 14,
+        "llmCalls": 0,
+        "ms": 132
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S8",
+      "title": "Overload with GPA 3.6 → advisor e-mail approval (HITL)",
+      "category": "Human-in-the-loop",
+      "passed": true,
+      "checks": [
+        {
+          "name": "advisor e-mail required approval",
+          "ok": true
+        },
+        {
+          "name": "e-mail sent only after approval",
+          "ok": true
+        },
+        {
+          "name": "plan > 18 credits",
+          "ok": true
+        },
+        {
+          "name": "registered",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 13,
+        "toolCalls": 34,
+        "distinctTools": 10,
+        "planVersions": 2,
+        "replans": 1,
+        "agentHandoffs": 6,
+        "approvals": 3,
+        "conflicts": 2,
+        "evidence": 22,
+        "llmCalls": 0,
+        "ms": 17
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S9",
+      "title": "Infeasible constraints → explain + ask to relax",
+      "category": "Infeasible request",
+      "passed": true,
+      "checks": [
+        {
+          "name": "solver reported infeasibility",
+          "ok": true
+        },
+        {
+          "name": "asked user with relaxation options",
+          "ok": true
+        },
+        {
+          "name": "recovered and registered",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 13,
+        "toolCalls": 31,
+        "distinctTools": 8,
+        "planVersions": 2,
+        "replans": 1,
+        "agentHandoffs": 7,
+        "approvals": 2,
+        "conflicts": 3,
+        "evidence": 12,
+        "llmCalls": 0,
+        "ms": 3
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S10",
+      "title": "User modifies plan at review (swap a course)",
+      "category": "Human-in-the-loop",
+      "passed": true,
+      "checks": [
+        {
+          "name": "CS 230 excluded",
+          "ok": true
+        },
+        {
+          "name": "AI interest recorded",
+          "ok": true
+        },
+        {
+          "name": "plan revised",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 19,
+        "toolCalls": 59,
+        "distinctTools": 8,
+        "planVersions": 3,
+        "replans": 2,
+        "agentHandoffs": 12,
+        "approvals": 3,
+        "conflicts": 3,
+        "evidence": 21,
+        "llmCalls": 0,
+        "ms": 102
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S11",
+      "title": "Section fills during registration → repair with approval",
+      "category": "Unexpected situation",
+      "passed": true,
+      "checks": [
+        {
+          "name": "partial failure detected",
+          "ok": true
+        },
+        {
+          "name": "replacement needed second approval",
+          "ok": true
+        },
+        {
+          "name": "all sections registered in the end",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 17,
+        "toolCalls": 36,
+        "distinctTools": 8,
+        "planVersions": 4,
+        "replans": 3,
+        "agentHandoffs": 10,
+        "approvals": 3,
+        "conflicts": 3,
+        "evidence": 13,
+        "llmCalls": 0,
+        "ms": 93
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S12",
+      "title": "Policy question answered from the knowledge base",
+      "category": "RAG Q&A",
+      "passed": true,
+      "checks": [
+        {
+          "name": "cites POL-7",
+          "ok": true
+        },
+        {
+          "name": "mentions 22 January 2027",
+          "ok": true
+        },
+        {
+          "name": "grounding check passed",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 1,
+        "toolCalls": 1,
+        "distinctTools": 1,
+        "planVersions": 1,
+        "replans": 0,
+        "agentHandoffs": 0,
+        "approvals": 0,
+        "conflicts": 0,
+        "evidence": 3,
+        "llmCalls": 0,
+        "ms": 1
+      },
+      "finalStatus": "done"
+    },
+    {
+      "id": "S13",
+      "title": "Out-of-scope question → no hallucination",
+      "category": "RAG Q&A",
+      "passed": true,
+      "checks": [
+        {
+          "name": "declines to guess",
+          "ok": true
+        },
+        {
+          "name": "no fabricated citation",
+          "ok": true
+        }
+      ],
+      "metrics": {
+        "steps": 1,
+        "toolCalls": 1,
+        "distinctTools": 1,
+        "planVersions": 1,
+        "replans": 0,
+        "agentHandoffs": 0,
+        "approvals": 0,
+        "conflicts": 0,
+        "evidence": 0,
+        "llmCalls": 0,
+        "ms": 1
+      },
+      "finalStatus": "done"
+    }
+  ]
+}

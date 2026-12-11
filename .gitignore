@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env
+.env*.local
+*.tsbuildinfo
+.vercel
+docs/evaluation/*-state.json
+docs/report/tmp
